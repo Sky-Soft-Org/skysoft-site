@@ -1,5 +1,7 @@
 import { useLang } from '../i18n/LanguageContext.jsx';
 import { COMPANY, whatsappUrl } from '../data/company.js';
+import { PRODUCTS } from '../data/products.js';
+import { PICK_EVENT } from '../data/showcase.js';
 import { Brand } from './Logo.jsx';
 
 export default function Footer() {
@@ -14,12 +16,12 @@ export default function Footer() {
         </div>
         <div className="foot-col">
           <h2>{t('nav.products')}</h2>
-          <a href="#live">{t('erp.title')}</a>
-          <a href="#live">{t('nav.reports')}</a>
-          <a href="#live">{t('sales.title')}</a>
-          <a href="#live">{t('p3.title')}</a>
-          <a href="#live">{t('wear.title')}</a>
-          <a href="#live">{t('rest.title')}</a>
+          {/* href scrolls to the showcase; the event opens this product's tab there */}
+          {PRODUCTS.map((p) => (
+            <a key={p.id} href="#live" onClick={() => window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: p.id }))}>
+              {t(p.title)}
+            </a>
+          ))}
         </div>
         <div className="foot-col">
           <h2>{t('foot.company')}</h2>

@@ -90,6 +90,10 @@ export const SHOWCASE = [
   },
 ];
 
+// Dispatched on window with a product id (event.detail) to open that product's tab;
+// the footer's product links send it, Showcase.jsx listens
+export const PICK_EVENT = 'showcase:pick';
+
 // Every image the section shows, so it can fetch them all before a visitor gets there
 export const SHOWCASE_IMAGES = SHOWCASE.flatMap(({ desktop, phone }) =>
   [desktop, phone].filter(Boolean).flatMap((s) => [s.src, s.top, s.bottom, ...(s.frames || [])]).filter(Boolean),

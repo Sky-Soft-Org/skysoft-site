@@ -3,7 +3,7 @@
 export const translations = {
   en: {
     'meta.title': "Sky Soft | ERP and business software from Mansoura",
-    'meta.desc': "Sky Soft builds Sky Soft ERP, the Sky Reports web platform, the Smart Sales mobile app, Sky Market for online stores, and systems for clothing stores and restaurants. Based in Mansoura, Egypt.",
+    'meta.desc': "Sky Soft builds Sky Soft ERP, the Smart Reports web platform, the Smart Sales mobile app, Sky Market for online stores, and systems for clothing stores and restaurants. Based in Mansoura, Egypt.",
     'skip': 'Skip to content',
     'label.nav': 'Main',
     'label.menuOpen': 'Open menu',
@@ -11,13 +11,13 @@ export const translations = {
     'label.dark': 'Dark theme',
 
     'nav.products': 'Products',
-    'nav.reports': 'Sky Reports',
+    'nav.reports': 'Smart Reports',
     'nav.about': 'About us',
     'nav.contact': 'Contact',
     'nav.cta': "Chat on WhatsApp",
 
     'hero.title': 'One sky for your whole business.',
-    'hero.lead': "Sky Soft ERP runs your accounts, invoices, warehouses and manufacturing from one desktop system. Add Sky Reports on the web, the Smart Sales app for your sales reps, Sky Market for selling online, and dedicated systems for clothing stores and restaurants.",
+    'hero.lead': "Sky Soft ERP runs your accounts, invoices, warehouses and manufacturing from one desktop system. Add Smart Reports on the web, the Smart Sales app for your sales reps, Sky Market for selling online, and dedicated systems for clothing stores and restaurants.",
     'hero.cta1': 'Explore our products',
     'hero.cta2': "Talk to our team",
 
@@ -89,7 +89,7 @@ export const translations = {
 
     // About: drafted from claims made elsewhere on this page. Replace with the company's own story.
     'about.title': "A software company from Mansoura",
-    'about.p1': "Sky Soft designs, builds and supports its own products: Sky Soft ERP for the desktop, the Sky Reports web platform, the Smart Sales mobile app, Sky Market for online stores, and dedicated systems for clothing stores and restaurants. Every one of them works in Arabic and English.",
+    'about.p1': "Sky Soft designs, builds and supports its own products: Sky Soft ERP for the desktop, the Smart Reports web platform, the Smart Sales mobile app, Sky Market for online stores, and dedicated systems for clothing stores and restaurants. Every one of them works in Arabic and English.",
     'about.p2': "The team that builds the software also sets it up, moves your data and trains your staff, then stays with you for support as you grow.",
 
     'clients.title': "We have clients on three continents",
@@ -159,7 +159,7 @@ export const translations = {
 
   ar: {
     'meta.title': "سكاي سوفت | نظام ERP وبرامج الأعمال من المنصورة",
-    'meta.desc': "تقدّم سكاي سوفت نظام سكاي سوفت ERP، ومنصة سكاي ريبورتس، وتطبيق سمارت سيلز للمندوبين، وسكاي ماركت للمتاجر الإلكترونية، وأنظمة لمحلات الملابس والمطاعم. من المنصورة، مصر.",
+    'meta.desc': "تقدّم سكاي سوفت نظام سكاي سوفت ERP، ومنصة سمارت ريبورتس، وتطبيق سمارت سيلز للمندوبين، وسكاي ماركت للمتاجر الإلكترونية، وأنظمة لمحلات الملابس والمطاعم. من المنصورة، مصر.",
     'skip': 'تخطَّ إلى المحتوى',
     'label.nav': 'القائمة الرئيسية',
     'label.menuOpen': 'فتح القائمة',
@@ -167,13 +167,13 @@ export const translations = {
     'label.dark': 'المظهر الداكن',
 
     'nav.products': 'المنتجات',
-    'nav.reports': 'سكاي ريبورتس',
+    'nav.reports': 'سمارت ريبورتس',
     'nav.about': 'من نحن',
     'nav.contact': 'تواصل معنا',
     'nav.cta': "تواصل عبر واتساب",
 
     'hero.title': 'سماء واحدة لأعمالك كلها.',
-    'hero.lead': "يدير نظام سكاي سوفت ERP حساباتك وفواتيرك ومخازنك والتصنيع من نظام واحد على سطح المكتب. وأضف إليه سكاي ريبورتس على الويب، وتطبيق سمارت سيلز لمندوبي المبيعات، وسكاي ماركت للبيع أونلاين، وأنظمة مخصّصة لمحلات الملابس والمطاعم.",
+    'hero.lead': "يدير نظام سكاي سوفت ERP حساباتك وفواتيرك ومخازنك والتصنيع من نظام واحد على سطح المكتب. وأضف إليه سمارت ريبورتس على الويب، وتطبيق سمارت سيلز لمندوبي المبيعات، وسكاي ماركت للبيع أونلاين، وأنظمة مخصّصة لمحلات الملابس والمطاعم.",
     'hero.cta1': 'استكشف منتجاتنا',
     'hero.cta2': "تواصل مع فريقنا",
 
@@ -244,7 +244,7 @@ export const translations = {
     'w6.p': "يركّب فريقنا النظام ويدرّب موظفيك ويساعدك في أسئلتك اليومية.",
 
     'about.title': "شركة برمجيات من المنصورة",
-    'about.p1': "تصمّم سكاي سوفت منتجاتها وتطوّرها وتدعمها بنفسها: نظام سكاي سوفت ERP لسطح المكتب، ومنصة الويب سكاي ريبورتس، وتطبيق الموبايل سمارت سيلز، وسكاي ماركت للمتاجر الإلكترونية، وأنظمة مخصّصة لمحلات الملابس والمطاعم. وكلها تعمل بالعربية والإنجليزية.",
+    'about.p1': "تصمّم سكاي سوفت منتجاتها وتطوّرها وتدعمها بنفسها: نظام سكاي سوفت ERP لسطح المكتب، ومنصة الويب سمارت ريبورتس، وتطبيق الموبايل سمارت سيلز، وسكاي ماركت للمتاجر الإلكترونية، وأنظمة مخصّصة لمحلات الملابس والمطاعم. وكلها تعمل بالعربية والإنجليزية.",
     'about.p2': "الفريق الذي يطوّر البرنامج هو نفسه من يجهّزه لك وينقل بياناتك ويدرّب موظفيك، ثم يبقى معك بالدعم مع نموّ أعمالك.",
 
     'clients.title': "لدينا عملاء في ثلاث قارات",

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../i18n/LanguageContext.jsx';
 import { whatsappUrl } from '../data/company.js';
 import {
-  SHOWCASE, SHOWCASE_IMAGES, DESKTOP_RATIO, PHONE_RATIO, PHONE_LANDSCAPE_RATIO, APP_DESKTOP_RATIO,
+  SHOWCASE, SHOWCASE_IMAGES, DESKTOP_RATIO, PHONE_RATIO, PHONE_LANDSCAPE_RATIO, APP_DESKTOP_RATIO, PICK_EVENT,
 } from '../data/showcase.js';
 import Icon from './Icon.jsx';
 
@@ -86,6 +86,16 @@ export default function Showcase() {
     setAuto(false);
     if (focus) tabRefs.current[i]?.focus();
   };
+
+  // A product link elsewhere on the page (the footer) opens that product's tab
+  useEffect(() => {
+    const onPick = (e) => {
+      const i = SHOWCASE.findIndex((s) => s.id === e.detail);
+      if (i >= 0) pick(i, false);
+    };
+    window.addEventListener(PICK_EVENT, onPick);
+    return () => window.removeEventListener(PICK_EVENT, onPick);
+  }, []);
 
   // Arrow keys follow reading direction (in Arabic, Left is "next"); Home/End jump
   const onKeyDown = (e, i) => {
