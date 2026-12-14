@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>سكاي سوفت | نظام ERP وبرامج الأعمال من المنصورة</title>
+  <title>سكاي سوفت Sky Soft | نظام ERP وبرامج الأعمال من المنصورة</title>
   <meta name="description" content="تقدّم سكاي سوفت نظام سكاي سوفت ERP، ومنصة سمارت ريبورتس، وتطبيق سمارت سيلز للمندوبين، وسكاي ماركت للمتاجر الإلكترونية، وأنظمة لمحلات الملابس والمطاعم. من المنصورة، مصر.">
+  <!-- The site's one official address. The GitHub Pages copy carries this tag too, so search
+       engines credit skysoft-erb.com and not the copy. -->
+  <link rel="canonical" href="https://skysoft-erb.com/">
   <meta name="theme-color" content="#ffffff">
   <!-- Picks the light or dark theme before the first paint: ?theme=dark|light for a quick look,
        then the visitor's last choice, then their system setting. src/theme.js takes over after. -->
@@ -24,10 +27,39 @@
   </script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sky Soft سكاي سوفت">
-  <meta property="og:title" content="سكاي سوفت | نظام ERP وبرامج الأعمال من المنصورة">
+  <meta property="og:url" content="https://skysoft-erb.com/">
+  <meta property="og:title" content="سكاي سوفت Sky Soft | نظام ERP وبرامج الأعمال من المنصورة">
   <meta property="og:description" content="سكاي سوفت ERP، وسمارت ريبورتس، وسمارت سيلز، وسكاي ماركت، وسكاي وير، وسكاي ريستورانت: برامج أعمال بالعربية والإنجليزية من المنصورة، مصر.">
   <meta property="og:locale" content="ar_EG">
   <meta property="og:locale:alternate" content="en_US">
+  <!-- Tells Google the site's name in both scripts and which company it belongs to.
+       The phone number matches src/data/company.js. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://skysoft-erb.com/#website",
+        "url": "https://skysoft-erb.com/",
+        "name": "Sky Soft",
+        "alternateName": ["سكاي سوفت", "SkySoft"],
+        "inLanguage": ["ar", "en"],
+        "publisher": { "@id": "https://skysoft-erb.com/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://skysoft-erb.com/#organization",
+        "url": "https://skysoft-erb.com/",
+        "name": "Sky Soft",
+        "alternateName": ["سكاي سوفت", "SkySoft"],
+        "logo": "https://skysoft-erb.com/apple-touch-icon.png",
+        "telephone": "+201062185244",
+        "address": { "@type": "PostalAddress", "addressLocality": "Mansoura", "addressCountry": "EG" }
+      }
+    ]
+  }
+  </script>
   <!-- the S from the Sky Soft logo, cut from the company's logo file -->
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
