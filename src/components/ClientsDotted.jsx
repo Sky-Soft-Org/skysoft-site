@@ -4,7 +4,7 @@ import { HQ, PHONE_VIEW, PLACES } from '../data/clients.js';
 import { ClientsHead, equalEarth, Pin, Tiers } from './ClientsParts.jsx';
 
 // The dotted design: a dotted world map with Egypt and Saudi Arabia lit up,
-// beside the places from most clients to fewest
+// beside the places grouped by region
 
 // longitude and latitude → viewBox units of the map
 function project(lon, lat) {

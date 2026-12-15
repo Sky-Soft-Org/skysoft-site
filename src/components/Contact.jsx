@@ -4,7 +4,8 @@ import { PRODUCTS } from '../data/products.js';
 import Icon from './Icon.jsx';
 
 // Sky Soft takes requests and questions on WhatsApp or by phone, so the
-// section offers exactly those two, plus one-tap questions about each product.
+// section offers exactly those two, plus one-tap questions about each product
+// and about a custom system.
 export default function Contact() {
   const { t } = useLang();
   const ask = (productTitle) => whatsappUrl(t('wa.ask').replace('{x}', t(productTitle)));
@@ -28,6 +29,14 @@ export default function Contact() {
                 </a>
               </li>
             ))}
+            <li>
+              <a className="pick" href={whatsappUrl(t('wa.custom'))} target="_blank" rel="noopener noreferrer">
+                <span>
+                  <Icon name="sliders" />
+                  {t('custom.name')}
+                </span>
+              </a>
+            </li>
           </ul>
         </div>
 

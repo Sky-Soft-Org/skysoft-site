@@ -1,12 +1,12 @@
 // Where Sky Soft's clients are, for the clients section (ClientsSimple.jsx and ClientsDotted.jsx).
-// The company has more than 60,000 clients. The page shows how many there are in each place
-// only as a level (TIERS), never as a number.
+// The company has more than 60,000 clients. The page groups the places by region and never
+// says that some of them have fewer clients.
 
-// Most clients first. `level` fills 3, 2 or 1 of the three bars beside each tier.
+// Most clients first
 export const TIERS = [
-  { id: 'main', level: 3 }, // Egypt and Saudi Arabia: most of the clients
-  { id: 'region', level: 2 }, // elsewhere in the Middle East: fewer
-  { id: 'far', level: 1 }, // outside the Middle East: a few
+  'main', // Egypt and Saudi Arabia: most of the clients
+  'region', // elsewhere in the Middle East
+  'far', // outside the Middle East
 ];
 
 //   lon, lat  the pin; for 'main' places, the edge of the country the name sits against

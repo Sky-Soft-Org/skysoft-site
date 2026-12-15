@@ -571,8 +571,25 @@ html[dir="rtl"] .live-url { text-align: right; }
 @keyframes flip-3-of-4 { 0%, 48% { opacity: 0; transform: scale(1.02); } 53%, 100% { opacity: 1; transform: none; } }
 @keyframes flip-4-of-4 { 0%, 73% { opacity: 0; transform: scale(1.02); } 78%, 100% { opacity: 1; transform: none; } }
 
+/* ---------- Custom systems ---------- */
+/* Stays on paper so it lifts off the sky band above. The examples read as a table:
+   the kind of business, then what its system would handle. */
+#custom { background: var(--paper); border-top: 0; }
+.custom-grid { display: grid; }
+.custom-grid .btn { margin-top: 24px; }
+.examples { border-top: 1px solid var(--line); }
+.examples > div { display: grid; gap: 4px 24px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.examples dt { font-weight: 600; font-size: var(--text-md); line-height: 1.4; }
+.examples dd { max-width: 34em; color: var(--muted); }
+@media (min-width: 640px) {
+  .examples > div { grid-template-columns: minmax(0, 13em) minmax(0, 1fr); align-items: baseline; }
+}
+@media (min-width: 960px) {
+  .custom-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 72px; align-items: start; }
+  .custom-grid .section-head { margin-bottom: 0; }
+}
+
 /* ---------- Why ---------- */
-/* Why stays on paper so it lifts off the sky band above */
 #why { background: var(--paper); }
 
 .why-grid { display: grid; }
@@ -701,11 +718,11 @@ html[dir="rtl"] .live-url { text-align: right; }
 .smap-region { fill: var(--map-region); }
 .smap .pin-region::before { display: none; } /* filled in, so no pin */
 
-/* the list: one row per level, most clients first, the places as small tags */
+/* the list: one row per region, most clients first, the places as small tags */
 .tiers { grid-area: tiers; border-top: 1px solid var(--line-2); }
 .tier { padding-block: 14px; border-bottom: 1px solid var(--line-2); }
 .tier-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
-.tier-level { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: var(--text-sm); color: var(--ink); }
+.tier-title { font-weight: 600; font-size: var(--text-sm); color: var(--ink); }
 .tier-note { font-size: var(--text-xs); color: var(--muted); }
 .tier-places { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 10px; }
 .tier-places li {
@@ -714,11 +731,6 @@ html[dir="rtl"] .live-url { text-align: right; }
   font-weight: 500; font-size: var(--text-sm); line-height: 1.3;
 }
 .tier-places .tier-more { padding-inline: 4px; border: 0; background: none; font-weight: 400; color: var(--muted); }
-
-/* How many clients, as 3, 2 or 1 filled bars; they fill from the reading start, so from the right in Arabic */
-.level { display: inline-flex; gap: 3px; flex-shrink: 0; }
-.level i { width: 14px; height: 6px; border-radius: 3px; background: var(--line-2); }
-.level-3 i, .level-2 i:nth-child(-n + 2), .level-1 i:first-child { background: var(--blue); }
 
 /* swatches beside each place, drawn as the place looks on the map in use */
 .swatch { flex-shrink: 0; width: 10px; height: 10px; border-radius: 3px; }
@@ -735,21 +747,21 @@ html[dir="rtl"] .live-url { text-align: right; }
 }
 .clients-dotted .swatch-region { border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px var(--ring); }
 
-/* phones and tablets: the map across the page, the three levels side by side under it */
+/* phones and tablets: the map across the page, the three regions side by side under it */
 @media (max-width: 1023.98px) {
   .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(14px, 3vw, 24px); border-top: 0; }
   .tier { padding-block: 12px 0; border-top: 2px solid var(--line-2); border-bottom: 0; }
   .tier:first-child { border-top-color: var(--blue); }
 }
 @media (min-width: 640px) { .clients { --map-h: min(44svh, 460px); } }
-/* phones: narrow columns, so each level's bars sit over its words and its places are listed
-   plainly, one under the other; the section then stays close to one screen */
+/* phones: narrow columns, so the places are listed plainly, one under the other;
+   the section then stays close to one screen */
 @media (max-width: 639.98px) {
   .clients { --pad: 32px; --map-h: min(30svh, 300px); }
   .clients .sub { font-size: var(--text-base); }
   .clients-layout { row-gap: 20px; }
   .tier-head { display: block; }
-  .tier-level { flex-direction: column; align-items: flex-start; gap: 6px; line-height: 1.4; }
+  .tier-title { line-height: 1.4; }
   .tier-note { margin-top: 2px; line-height: 1.4; }
   .tier-places { flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 8px; }
   .tier-places li { min-height: 0; padding: 0; border: 0; background: none; }

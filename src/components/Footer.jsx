@@ -22,6 +22,7 @@ export default function Footer() {
               {t(p.title)}
             </a>
           ))}
+          <a href="#custom">{t('custom.name')}</a>
         </div>
         <div className="foot-col">
           <h2>{t('foot.company')}</h2>

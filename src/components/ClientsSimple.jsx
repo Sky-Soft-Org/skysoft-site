@@ -5,7 +5,7 @@ import { ClientsHead, equalEarth, Pin, Tiers } from './ClientsParts.jsx';
 
 // The simple design: a plain map from Brazil to the Gulf with no borders drawn. Egypt and
 // Saudi Arabia are filled deep blue, Jordan and the UAE light blue, and the countries further
-// away get a pin. Beside it, the places from most clients to fewest, with the same colours.
+// away get a pin. Beside it, the places grouped by region, with the same colours.
 
 const pct = (v) => `${(v * 100).toFixed(3)}%`;
 

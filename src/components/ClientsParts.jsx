@@ -31,30 +31,16 @@ export function ClientsHead() {
   );
 }
 
-// How many clients a tier has, as 3, 2 or 1 filled bars. The words beside it say the same.
-export function Level({ n }) {
-  return (
-    <span className={`level level-${n}`} aria-hidden="true">
-      <i />
-      <i />
-      <i />
-    </span>
-  );
-}
-
-// The places from most clients to fewest. Each swatch matches how the place looks on the
+// The places, grouped by region. Each swatch matches how the place looks on the
 // map in use; the section's class (clients-simple or clients-dotted) picks the swatch style.
 export function Tiers() {
   const { t } = useLang();
   return (
     <ol className="tiers">
-      {TIERS.map(({ id, level }) => (
+      {TIERS.map((id) => (
         <li className="tier" key={id}>
           <div className="tier-head">
-            <p className="tier-level">
-              <Level n={level} />
-              {t(`clients.${id}.level`)}
-            </p>
+            <p className="tier-title">{t(`clients.${id}.title`)}</p>
             {id === 'main' ? <p className="tier-note">{t('clients.hq')}</p> : null}
           </div>
           <ul className="tier-places">
