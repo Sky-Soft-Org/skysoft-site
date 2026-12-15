@@ -86,7 +86,7 @@ html[lang="en"] :is(main h1, main h2, .pw h2) { font-weight: 700; line-height: 1
 .st-line, .st-trunk { fill: none; stroke: var(--st-window-edge); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
 .st-trunk { stroke: var(--st-edge); stroke-width: 1.75; }
 .st-tree { fill: var(--st-pale); }
-.st-sign { fill: var(--st-sign); }
+.st-sign, .st-stripe { fill: var(--st-sign); }
 .st-glyph { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } /* white on the blue sign in both themes */
 @media (max-width: 639.98px) {
   .h-more { display: none; } /* phones: the short version of the intro */
@@ -117,7 +117,6 @@ html[lang="en"] :is(main h1, main h2, .pw h2) { font-weight: 700; line-height: 1
 .px-tab .ico { flex: none; width: 18px; height: 18px; }
 
 .px-body { display: grid; gap: 28px; margin-top: 32px; padding: clamp(20px, 3vw, 40px); border-radius: var(--r-l); background: var(--soft); }
-[data-motion="on"] .px-body { animation: pxFade .35s ease-out; }
 @keyframes pxFade { from { opacity: 0; } }
 .px-info h3 { font-family: var(--display); font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); font-weight: 600; color: var(--ink); }
 .px-info p { margin-top: 8px; max-width: 24em; font-size: var(--text-md); color: var(--ink-2); }
@@ -207,7 +206,13 @@ html:has(.pw[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .dev .shot-phone { border-radius: 23px; }
   .dev:is(.live-stage-app, .live-stage-landscape) { width: 100%; }
 }
-.dev :is(.shot-page, .shot-frame) { animation: none; } /* screens stay still */
+.dev :is(.shot-page, .shot-frame) { animation: none; } /* screens stay still, unless: */
+/* while a system is on screen (and in its window), its real pages scroll down and back up inside the
+   frames and its other screens come in turn, the phone a little after the computer. Keyframes: styles.css */
+[data-motion="on"] .dev[data-on] .shot-page:not(.shot-still) { animation: shotScroll var(--dur) cubic-bezier(.45, 0, .55, 1) .8s infinite alternate both; }
+[data-motion="on"] .dev[data-on] .shot-frame { animation: var(--flip) var(--dur) linear .8s infinite both; }
+[data-motion="on"] .dev[data-on] .shot-still { animation: shotSettle 1.6s var(--ease) both; }
+[data-motion="on"] .dev[data-on] .shot-phone :is(.shot-page, .shot-frame) { animation-delay: 1.8s; }
 
 /* ---------- A system built to order ---------- */
 #custom.cu { padding-block: var(--pad); background: var(--soft); }

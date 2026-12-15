@@ -51,7 +51,7 @@ export default function ProductWindow({ item, onStep, onClose }) {
         </header>
 
         <div className="pw-body" ref={scroller} tabIndex={0} role="region" aria-label={t('home.pw.region').replace('{x}', name)}>
-          <div className="pw-sky" key={item.id}><Devices item={item} /></div>
+          <div className="pw-sky" key={item.id}><Devices item={item} on /></div>
 
           <div className="pw-intro">
             <p>{t(`live.${item.id === 'restaurant' ? 'rest' : item.id}.desc`)}</p>

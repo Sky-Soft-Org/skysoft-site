@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Icon from '../components/Icon.jsx';
 import { useLang } from '../i18n/LanguageContext.jsx';
+import { gsap, motionOk } from './motion.js';
 import { PICK_EVENT } from '../data/showcase.js';
 import { productsIn } from './products.js';
 import Devices from './Devices.jsx';
 import ProductWindow from './ProductWindow.jsx';
 
-// The six systems. The visitor picks one; nothing changes on its own.
+// The six systems. The visitor picks one; nothing switches on its own. The chosen system's screens
+// scroll inside their frames while the section is on screen, and a newly picked one comes in gently.
 export default function Products() {
   const { t, lang } = useLang();
   const PRODUCTS = productsIn(lang);
@@ -14,7 +16,31 @@ export default function Products() {
   const [open, setOpen] = useState(false); // product window
   const tabs = useRef([]);
   const opener = useRef(null);
+  const section = useRef(null);
+  const body = useRef(null);
+  const shownId = useRef(null);
+  const [onScreen, setOnScreen] = useState(false);
   const item = PRODUCTS[active];
+
+  // the screens play only while the section is in view
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { rootMargin: '-10% 0px' });
+    io.observe(section.current);
+    return () => io.disconnect();
+  }, []);
+
+  // a newly picked system: its words, then its devices, rise into place (the first one comes in with the page)
+  useLayoutEffect(() => {
+    const first = shownId.current === null || shownId.current === item.id;
+    shownId.current = item.id;
+    if (first || !motionOk()) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform,opacity,visibility' } })
+        .from('.px-info > *', { y: 14, autoAlpha: 0, duration: 0.5, stagger: 0.06 })
+        .from('.dev > *', { y: 26, autoAlpha: 0, duration: 0.65, stagger: 0.12 }, 0.05);
+    }, body);
+    return () => ctx.revert();
+  }, [item.id]);
 
   const pick = (i, focus) => {
     const n = (i + PRODUCTS.length) % PRODUCTS.length;
@@ -44,14 +70,14 @@ export default function Products() {
   };
 
   return (
-    <section className="px" id="live" aria-labelledby="live-title">
+    <section className="px" id="live" ref={section} aria-labelledby="live-title">
       <div className="container">
-        <header className="s-head" data-reveal>
+        <header className="s-head" data-reveal data-stagger>
           <h2 id="live-title">{t('home.live.title')}</h2>
           <p>{t('home.live.sub')}</p>
         </header>
 
-        <div className="px-tabs" role="tablist" aria-label={t('label.live')} data-reveal>
+        <div className="px-tabs" role="tablist" aria-label={t('label.live')} data-reveal data-stagger>
           {PRODUCTS.map((p, i) => (
             <button
               key={p.id} type="button" role="tab" id={`px-tab-${p.id}`} className="px-tab"
@@ -65,13 +91,13 @@ export default function Products() {
           ))}
         </div>
 
-        <div className="px-body" id="px-panel" role="tabpanel" aria-labelledby={`px-tab-${item.id}`} key={item.id}>
+        <div className="px-body" id="px-panel" role="tabpanel" aria-labelledby={`px-tab-${item.id}`} key={item.id} ref={body} data-reveal>
           <div className="px-info">
             <h3>{t(item.name)}</h3>
             <p>{item.line}</p>
             <button type="button" className="btn btn-primary" ref={opener} onClick={() => setOpen(true)}>{t('home.details')}</button>
           </div>
-          <div className="px-stage"><Devices item={item} /></div>
+          <div className="px-stage"><Devices item={item} on={onScreen} /></div>
         </div>
       </div>
 

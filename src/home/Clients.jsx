@@ -19,12 +19,13 @@ export default function Clients() {
   return (
     <section className="section clients clients-simple" id="clients" aria-labelledby="clients-title">
       <div className="container clients-layout">
-        <header className="s-head" data-reveal>
+        <header className="s-head" data-reveal data-stagger>
           <h2 id="clients-title">{t('clients.title')}</h2>
           <p>{t('clients.sub')}</p>
         </header>
 
-        <div className="smap" role="img" aria-label={t('clients.mapAlt')} style={FRAME}>
+        {/* the map comes in, then the head office and the places light up one by one */}
+        <div className="smap" role="img" aria-label={t('clients.mapAlt')} style={FRAME} data-reveal data-pop=".cl-home, .pin">
           <svg viewBox={`0 0 ${SHAPES.width} ${SHAPES.height}`} aria-hidden="true" focusable="false">
             <path className="smap-land" d={SHAPES.land} />
             <path className="smap-region" d={SHAPES.jo + SHAPES.ae} />
@@ -37,9 +38,9 @@ export default function Clients() {
             </span>
           ))}
         </div>
-        <p className="cl-key"><span><i aria-hidden="true" />{t('clients.hq')}</span> <span>{t('home.clients.more')}</span></p>
+        <p className="cl-key" data-reveal><span><i aria-hidden="true" />{t('clients.hq')}</span> <span>{t('home.clients.more')}</span></p>
 
-        <ol className="tiers">
+        <ol className="tiers" data-reveal data-stagger>
           {TIERS.map((id) => (
             <li className="tier" key={id}>
               <div className="tier-head">

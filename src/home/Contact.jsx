@@ -11,7 +11,7 @@ export function Contact() {
   return (
     <section className="ct" id="contact" aria-labelledby="cta-title">
       <div className="container">
-        <div className="ct-panel" data-reveal>
+        <div className="ct-panel" data-reveal data-pop=".ct-go .btn">
           <div>
             <h2 id="cta-title">{t('home.ct.title')}</h2>
             <p className="ct-sub">{t('home.ct.sub')}</p>

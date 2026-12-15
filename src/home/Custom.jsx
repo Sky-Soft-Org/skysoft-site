@@ -29,7 +29,7 @@ export default function Custom() {
   return (
     <section className="cu" id="custom" aria-labelledby="custom-title">
       <div className="container cu-grid">
-        <div data-reveal>
+        <div data-reveal data-stagger data-pop=".cu-types button">
           <header className="s-head">
             <h2 id="custom-title">{t('custom.title')}</h2>
             <p>{t('home.custom.sub')}</p>
@@ -41,7 +41,7 @@ export default function Custom() {
           </div>
         </div>
 
-        <div className="cu-card" aria-live="polite" data-reveal>
+        <div className="cu-card" aria-live="polite" data-reveal data-stagger>
           <p className="cu-title">{t('home.custom.example').replace('{x}', t(`custom.${type.id}.h`))}</p>
           <ul key={type.id}>
             {parts.map((p) => <li key={p}>{p}</li>)}

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useLang } from '../i18n/LanguageContext.jsx';
-import { gsap, motionOk } from './motion.js';
+import { gsap, ScrollTrigger, motionOk } from './motion.js';
 
 // "One sky for all your businesses": a street of different businesses (a factory, offices, a supermarket,
 // a restaurant, a clothing shop, a warehouse and a delivery van) under the same pale sky.
@@ -120,14 +120,6 @@ function Street() {
         <rect className="st-b" x="1200" y="178" width="90" height="72" />
         <path className="st-line" d={roller(1200, 178, 90, 72, 12)} />
       </g>
-      <g className="st-house">
-        <rect className="st-b" x="1300" y="208" width="56" height="34" rx="3" />
-        <path className="st-b" d="M1356 216h18l12 12v14h-30z" />
-        <path className="st-w" d="M1361 221h11l8 8h-19z" />
-        <rect className="st-sign" x="1306" y="222" width="44" height="4" rx="2" />
-        <circle className="st-b" cx="1318" cy="243" r="7" />
-        <circle className="st-b" cx="1370" cy="243" r="7" />
-      </g>
 
       {/* offices */}
       <g className="st-house">
@@ -137,26 +129,78 @@ function Street() {
         <rect className="st-b" x="1465" y="214" width="30" height="36" />
       </g>
 
+      {/* the delivery van, parked by the warehouse; drawn last so it passes in front of the buildings */}
+      <g className="st-van">
+        <rect className="st-b" x="1300" y="208" width="56" height="34" rx="3" />
+        <path className="st-b" d="M1356 216h18l12 12v14h-30z" />
+        <path className="st-w" d="M1361 221h11l8 8h-19z" />
+        <rect className="st-stripe" x="1306" y="222" width="44" height="4" rx="2" />
+        <circle className="st-b" cx="1318" cy="243" r="7" />
+        <circle className="st-b" cx="1370" cy="243" r="7" />
+      </g>
+
       <path className="st-ground-line" d="M-1200 250H2800" />
     </svg>
   );
 }
 
-// The words, and the street under them. They come in once, when the page opens; nothing here moves after that.
+// The words, and the street under them. When the page opens the words rise, the street is built from
+// the middle out, the shop signs come on, the windows light up, the number counts up and the van drives
+// in to the warehouse. On computers the van then makes a delivery now and then.
 export default function Hero() {
   const { t } = useLang();
   const root = useRef(null);
+  const count = useRef(null);
   const [before, after] = t('home.proof').split('{n}');
 
   useLayoutEffect(() => {
     if (!motionOk()) return undefined;
+    // the clients number counts up. React wrote it and still owns it, so only its text changes,
+    // and the number keeps its final width meanwhile so the centred line does not shift
+    const num = count.current;
+    const digits = num.firstChild;
+    const final = digits.nodeValue;
+    const target = Number(final.replace(/\D/g, ''));
+
+    const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
+      const shown = { v: 0 };
+      gsap.set(num, { display: 'inline-block', width: num.getBoundingClientRect().width });
+      digits.nodeValue = '0';
       gsap.timeline({ defaults: { ease: 'power3.out' } })
         .from('.h-copy > *', { y: 18, autoAlpha: 0, duration: 0.7, stagger: 0.08 }, 0)
+        .to(shown, {
+          v: target, duration: 1.8, ease: 'power2.out',
+          onUpdate: () => { digits.nodeValue = (Math.round(shown.v / 100) * 100).toLocaleString('en-US'); },
+          onComplete: () => { digits.nodeValue = final; gsap.set(num, { clearProps: 'display,width' }); },
+        }, 0.3)
         .from('.st-far', { autoAlpha: 0, duration: 1 }, 0.2)
-        .from('.st-house', { y: 26, autoAlpha: 0, duration: 0.8, stagger: { each: 0.06, from: 'center' } }, 0.3);
+        .from('.st-house', { y: 26, autoAlpha: 0, duration: 0.8, stagger: { each: 0.06, from: 'center' } }, 0.3)
+        .from('.st-w', { opacity: 0.2, duration: 0.3, ease: 'none', stagger: { each: 0.025, from: 'random' } }, 1)
+        .from('.st-sign', { scale: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(2.2)', stagger: 0.12 }, 1)
+        .from('.st-glyph', { autoAlpha: 0, duration: 0.3, stagger: 0.12 }, 1.25);
+
+      // phones and tablets show only the middle of the street, so the van just comes in with the buildings
+      mm.add('(max-width: 1023.98px)', () => {
+        gsap.from('.st-van', { y: 26, autoAlpha: 0, duration: 0.8, ease: 'power3.out', delay: 0.6 });
+      });
+      // computers: the van drives in and parks by the warehouse. Every so often it drives off to the right,
+      // then comes back from the left and parks again, only while the street is on screen. Its trip ends and
+      // starts past the edges of even a 3840px-wide window (the street is drawn 1600 wide, centred).
+      mm.add('(min-width: 1024px)', () => {
+        gsap.from('.st-van', { x: -320, autoAlpha: 0, duration: 1.8, ease: 'power2.out', delay: 0.8 });
+        const trip = gsap.timeline({ repeat: -1, repeatDelay: 7, delay: 6 })
+          .to('.st-van', { x: 1550, duration: 4.5, ease: 'power1.in' })
+          .set('.st-van', { x: -2600 })
+          .to('.st-van', { x: 0, duration: 8, ease: 'power2.out' });
+        const seen = ScrollTrigger.create({
+          trigger: root.current, start: 'top bottom', end: 'bottom top',
+          onToggle: (self) => (self.isActive ? trip.resume() : trip.pause()),
+        });
+        if (!seen.isActive) trip.pause(); // the page opened further down
+      });
     }, root);
-    return () => ctx.revert();
+    return () => { mm.revert(); ctx.revert(); digits.nodeValue = final; };
   }, []);
 
   return (
@@ -168,7 +212,7 @@ export default function Hero() {
           <a href="#live" className="btn btn-primary">{t('hero.cta1')}</a>
           <a href="#contact" className="btn btn-secondary">{t('hero.cta2')}</a>
         </div>
-        <p className="h-proof">{before}<b className="num">60,000</b>{after}</p>
+        <p className="h-proof">{before}<b className="num" ref={count}>60,000</b>{after}</p>
       </div>
       <Street />
     </section>

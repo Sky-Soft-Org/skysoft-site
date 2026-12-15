@@ -11,11 +11,11 @@ export function Why() {
   return (
     <section className="wy" id="about" aria-labelledby="why-title">
       <div className="container wy-grid">
-        <header className="s-head" data-reveal>
+        <header className="s-head" data-reveal data-stagger>
           <h2 id="why-title">{t('why.title')}</h2>
           <p>{t('about.title')}. {t('about.p2')}</p>
         </header>
-        <dl className="wy-list" data-reveal>
+        <dl className="wy-list" data-reveal data-stagger>
           {REASONS.map((key) => (
             <div key={key}>
               <dt>{t(`${key}.h`)}</dt>
@@ -33,8 +33,8 @@ export function Process() {
   return (
     <section className="pr" id="process" aria-labelledby="proc-title">
       <div className="container">
-        <header className="s-head" data-reveal><h2 id="proc-title">{t('proc.title')}</h2></header>
-        <ol className="pr-steps" data-reveal>
+        <header className="s-head" data-reveal data-stagger><h2 id="proc-title">{t('proc.title')}</h2></header>
+        <ol className="pr-steps" data-reveal data-stagger data-pop=".pr-num">
           {STEPS.map((key, i) => (
             <li key={key}>
               <span className="pr-num num" aria-hidden="true">{i + 1}</span>
@@ -55,12 +55,12 @@ export function Faq() {
   return (
     <section className="fq" id="faq" aria-labelledby="faq-title">
       <div className="container fq-grid">
-        <header className="s-head" data-reveal>
+        <header className="s-head" data-reveal data-stagger>
           <h2 id="faq-title">{t('faq.title')}</h2>
           <a href="#contact" className="text-link">{t('faq.ask')}</a>
         </header>
         {/* Native disclosure: works without JS; name="faq" keeps one answer open at a time */}
-        <div className="faq" data-reveal>
+        <div className="faq" data-reveal data-stagger>
           {QUESTIONS.map((q) => (
             <details key={q} name="faq">
               <summary>
