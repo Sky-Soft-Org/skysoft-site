@@ -2,7 +2,7 @@
 // Keys must exist in both languages; a missing Arabic key logs a warning in dev.
 export const translations = {
   en: {
-    'meta.title': "Sky Soft | ERP and business software from Egypt",
+    'meta.title': "Sky Soft ERP | Accounting and business software from Egypt",
     'meta.desc': "Sky Soft builds Sky Soft ERP, the Smart Reports web platform, the Smart Sales mobile app, Sky Market for online stores, and systems for clothing stores and restaurants. Based in Egypt.",
     'skip': 'Skip to content',
     'label.nav': 'Main',
@@ -203,7 +203,7 @@ export const translations = {
   },
 
   ar: {
-    'meta.title': "سكاي سوفت Sky Soft | نظام ERP وبرامج الأعمال من مصر",
+    'meta.title': "سكاي سوفت Sky Soft ERP | برامج الحسابات والأعمال من مصر",
     'meta.desc': "تقدّم سكاي سوفت نظام سكاي سوفت ERP، ومنصة سمارت ريبورتس، وتطبيق سمارت سيلز للمندوبين، وسكاي ماركت للمتاجر الإلكترونية، وأنظمة لمحلات الملابس والمطاعم. من مصر.",
     'skip': 'تخطَّ إلى المحتوى',
     'label.nav': 'القائمة الرئيسية',
