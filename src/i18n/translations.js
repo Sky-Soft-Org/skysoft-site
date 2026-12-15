@@ -2,8 +2,8 @@
 // Keys must exist in both languages; a missing Arabic key logs a warning in dev.
 export const translations = {
   en: {
-    'meta.title': "Sky Soft | ERP and business software from Mansoura",
-    'meta.desc': "Sky Soft builds Sky Soft ERP, the Smart Reports web platform, the Smart Sales mobile app, Sky Market for online stores, and systems for clothing stores and restaurants. Based in Mansoura, Egypt.",
+    'meta.title': "Sky Soft | ERP and business software from Egypt",
+    'meta.desc': "Sky Soft builds Sky Soft ERP, the Smart Reports web platform, the Smart Sales mobile app, Sky Market for online stores, and systems for clothing stores and restaurants. Based in Egypt.",
     'skip': 'Skip to content',
     'label.nav': 'Main',
     'label.menuOpen': 'Open menu',
@@ -106,7 +106,7 @@ export const translations = {
     'w6.p': "Our team installs the system, trains your staff and helps with everyday questions.",
 
     // About: drafted from claims made elsewhere on this page. Replace with the company's own story.
-    'about.title': "A software company from Mansoura",
+    'about.title': "A software company from Egypt",
     'about.p1': "Sky Soft designs, builds and supports its own products: Sky Soft ERP for the desktop, the Smart Reports web platform, the Smart Sales mobile app, Sky Market for online stores, and dedicated systems for clothing stores and restaurants. Every one of them works in Arabic and English.",
     'about.p2': "The team that builds the software also sets it up, moves your data and trains your staff, then stays with you for support as you grow.",
 
@@ -116,7 +116,7 @@ export const translations = {
     'clients.main.title': "Most of our clients",
     'clients.region.title': "Across the Middle East",
     'clients.far.title': "Africa and South America",
-    'clients.hq': "Head office in Mansoura",
+    'clients.hq': "Head office in Egypt",
     'clients.more': "and other countries",
     'design.label': "Map design",
     'design.simple': "Simple map",
@@ -155,7 +155,7 @@ export const translations = {
     's4.p': 'Ongoing updates and support as you scale.',
 
     'cta.title': "Contact Sky Soft on WhatsApp or by phone",
-    'cta.sub': "Send a request or a question about any Sky Soft product, and our team in Mansoura will answer.",
+    'cta.sub': "Send a request or a question about any Sky Soft product, and our team in Egypt will answer.",
     'cta.asks': "Ask about a product on WhatsApp",
     'cta.wa': "Chat on WhatsApp",
     'cta.call': "Call now",
@@ -167,12 +167,12 @@ export const translations = {
     'wa.ask': "Hello Sky Soft, I'd like to ask about {x}.",
     'wa.custom': "Hello Sky Soft, I need a custom system for my business.",
 
-    'foot.about': "Sky Soft ERP, the Smart Sales app, web reporting, online stores, and systems for clothing stores and restaurants. Made in Mansoura, Egypt.",
+    'foot.about': "Sky Soft ERP, the Smart Sales app, web reporting, online stores, and systems for clothing stores and restaurants. Made in Egypt.",
     'foot.company': 'Company',
     'foot.about2': 'About us',
     'foot.process': 'How we work',
     'foot.faq': 'FAQ',
-    'foot.addr': "Mansoura, Egypt",
+    'foot.addr': "Egypt",
     'foot.copy': '© 2026 Sky Soft. All rights reserved.',
 
     // The new homepage (src/home)
@@ -198,13 +198,13 @@ export const translations = {
     'home.clients': "Our clients",
     'home.clients.more': "Other countries across the Middle East",
     'home.ct.title': "Contact us on WhatsApp",
-    'home.ct.sub': "Send your request or question about any Sky Soft product, and our team in Mansoura will reply.",
+    'home.ct.sub': "Send your request or question about any Sky Soft product, and our team in Egypt will reply.",
     'home.ct.number': "WhatsApp number:",
   },
 
   ar: {
-    'meta.title': "سكاي سوفت Sky Soft | نظام ERP وبرامج الأعمال من المنصورة",
-    'meta.desc': "تقدّم سكاي سوفت نظام سكاي سوفت ERP، ومنصة سمارت ريبورتس، وتطبيق سمارت سيلز للمندوبين، وسكاي ماركت للمتاجر الإلكترونية، وأنظمة لمحلات الملابس والمطاعم. من المنصورة، مصر.",
+    'meta.title': "سكاي سوفت Sky Soft | نظام ERP وبرامج الأعمال من مصر",
+    'meta.desc': "تقدّم سكاي سوفت نظام سكاي سوفت ERP، ومنصة سمارت ريبورتس، وتطبيق سمارت سيلز للمندوبين، وسكاي ماركت للمتاجر الإلكترونية، وأنظمة لمحلات الملابس والمطاعم. من مصر.",
     'skip': 'تخطَّ إلى المحتوى',
     'label.nav': 'القائمة الرئيسية',
     'label.menuOpen': 'فتح القائمة',
@@ -305,7 +305,7 @@ export const translations = {
     'w6.h': "تركيب وتدريب ودعم",
     'w6.p': "يركّب فريقنا النظام ويدرّب موظفيك ويساعدك في أسئلتك اليومية.",
 
-    'about.title': "شركة برمجيات من المنصورة",
+    'about.title': "شركة برمجيات من مصر",
     'about.p1': "تصمّم سكاي سوفت منتجاتها وتطوّرها وتدعمها بنفسها: نظام سكاي سوفت ERP لسطح المكتب، ومنصة الويب سمارت ريبورتس، وتطبيق الموبايل سمارت سيلز، وسكاي ماركت للمتاجر الإلكترونية، وأنظمة مخصّصة لمحلات الملابس والمطاعم. وكلها تعمل بالعربية والإنجليزية.",
     'about.p2': "الفريق الذي يطوّر البرنامج هو نفسه من يجهّزه لك وينقل بياناتك ويدرّب موظفيك، ثم يبقى معك بالدعم مع نموّ أعمالك.",
 
@@ -315,7 +315,7 @@ export const translations = {
     'clients.main.title': "معظم عملائنا",
     'clients.region.title': "في الشرق الأوسط",
     'clients.far.title': "أفريقيا وأمريكا الجنوبية",
-    'clients.hq': "المقر الرئيسي في المنصورة",
+    'clients.hq': "المقر الرئيسي في مصر",
     'clients.more': "ودول أخرى",
     'design.label': "تصميم الخريطة",
     'design.simple': "خريطة بسيطة",
@@ -354,7 +354,7 @@ export const translations = {
     's4.p': 'تحديثات ودعم مستمر مع توسّع أعمالك.',
 
     'cta.title': "تواصل مع سكاي سوفت عبر واتساب أو الهاتف",
-    'cta.sub': "أرسل طلبك أو سؤالك عن أي منتج من سكاي سوفت، وسيرد عليك فريقنا في المنصورة.",
+    'cta.sub': "أرسل طلبك أو سؤالك عن أي منتج من سكاي سوفت، وسيرد عليك فريقنا في مصر.",
     'cta.asks': "اسأل عن منتج عبر واتساب",
     'cta.wa': "راسلنا على واتساب",
     'cta.call': "اتصل الآن",
@@ -366,12 +366,12 @@ export const translations = {
     'wa.ask': "مرحباً سكاي سوفت، أريد الاستفسار عن {x}.",
     'wa.custom': "مرحباً سكاي سوفت، أحتاج نظاماً حسب الطلب لنشاطي.",
 
-    'foot.about': "نظام سكاي سوفت ERP، وتطبيق سمارت سيلز، وتقارير الويب، والمتاجر الإلكترونية، وأنظمة لمحلات الملابس والمطاعم. من المنصورة، مصر.",
+    'foot.about': "نظام سكاي سوفت ERP، وتطبيق سمارت سيلز، وتقارير الويب، والمتاجر الإلكترونية، وأنظمة لمحلات الملابس والمطاعم. من مصر.",
     'foot.company': 'الشركة',
     'foot.about2': 'من نحن',
     'foot.process': 'كيف نعمل',
     'foot.faq': 'الأسئلة الشائعة',
-    'foot.addr': "المنصورة، مصر",
+    'foot.addr': "مصر",
     'foot.copy': '© 2026 سكاي سوفت. جميع الحقوق محفوظة.',
 
     // الصفحة الرئيسية الجديدة (src/home)
@@ -397,7 +397,7 @@ export const translations = {
     'home.clients': "عملاؤنا",
     'home.clients.more': "ودول أخرى في الشرق الأوسط",
     'home.ct.title': "تواصل معنا على واتساب",
-    'home.ct.sub': "أرسل طلبك أو سؤالك عن أي منتج من سكاي سوفت، وسيرد عليك فريقنا في المنصورة.",
+    'home.ct.sub': "أرسل طلبك أو سؤالك عن أي منتج من سكاي سوفت، وسيرد عليك فريقنا في مصر.",
     'home.ct.number': "رقم واتساب:",
   },
 };
