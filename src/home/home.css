@@ -53,6 +53,10 @@ html { scroll-padding-top: var(--header-h); }
 main > section[id] { scroll-margin-top: 0; } /* the padding above already clears the header */
 [data-motion="off"] { scroll-behavior: auto; }
 [data-motion="off"] :is(*, *::before, *::after) { animation: none !important; transition: none !important; }
+/* The page's text is already in the HTML (scripts/prerender.mjs) inside [data-pre], which React replaces as
+   it starts. With motion on, the parts that make an entrance wait hidden in that copy, so they don't show,
+   vanish and then come in. */
+[data-motion="on"] [data-pre] :is(.h-copy, .h-street, [data-reveal]) { opacity: 0; }
 /* clipped here and not on body: body hands its overflow to the window, which could then still be dragged sideways */
 #root { overflow-x: clip; }
 main h1, main h2, .pw h2 { font-family: var(--display); font-weight: 600; color: var(--ink); }

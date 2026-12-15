@@ -104,7 +104,18 @@ export default function Header() {
           >
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
-          <button className="lang-btn" type="button" onClick={toggleLang}>
+          {/* a real link to the other language's page (en/ from Arabic, back up from English), so search
+              engines find it; on the page itself it switches in place and the address follows */}
+          <a
+            className="lang-btn"
+            href={lang === 'ar' ? 'en/' : '../'}
+            hrefLang={lang === 'ar' ? 'en' : 'ar'}
+            onClick={(e) => {
+              if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // a new tab or window opens that page itself
+              e.preventDefault();
+              toggleLang();
+            }}
+          >
             <Icon name="globe" />
             <span id="langLabel" className="lang-full" lang={lang === 'ar' ? 'en' : 'ar'}>
               {lang === 'ar' ? 'English' : 'العربية'}
@@ -113,7 +124,7 @@ export default function Header() {
             <span className="lang-short" lang={lang === 'ar' ? 'en' : 'ar'} aria-hidden="true">
               {lang === 'ar' ? 'EN' : 'عربي'}
             </span>
-          </button>
+          </a>
           <a href={whatsappUrl(t('wa.hello'))} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm header-cta">
             <Icon name="chat" />
             <span>{t('nav.cta')}</span>

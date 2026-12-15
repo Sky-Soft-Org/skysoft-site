@@ -20,7 +20,7 @@ function saved() {
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'));
+  const [theme, setTheme] = useState(() => (typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'));
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');

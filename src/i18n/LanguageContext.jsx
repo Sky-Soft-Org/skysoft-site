@@ -1,22 +1,30 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState } from 'react';
 import { translations } from './translations.js';
 
-const STORAGE_KEY = 'skysoft-lang';
 const LanguageContext = createContext(null);
 
-// ?lang=ar|en wins, then the visitor's last choice, then Arabic (the site's main language)
+// The address says the language: /en/ is the English page, the site's root is Arabic (the main
+// language). ?lang=ar|en still works, for links made before /en/ existed.
+const EN_PATH = /\/en(\/(index\.html)?)?$/;
 function getInitialLang() {
   const fromUrl = new URLSearchParams(window.location.search).get('lang');
   if (fromUrl === 'ar' || fromUrl === 'en') return fromUrl;
-  try {
-    return localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'ar';
-  } catch {
-    return 'ar';
-  }
+  return EN_PATH.test(window.location.pathname) ? 'en' : 'ar';
 }
 
-export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(getInitialLang);
+// The language's own address: the site's root for Arabic, en/ under it for English.
+// The root may be a folder, as on the GitHub Pages copy (/skysoft-site/).
+function addressFor(lang) {
+  const root = window.location.pathname.replace(/(en\/?)?(index\.html)?$/, '');
+  const query = new URLSearchParams(window.location.search);
+  query.delete('lang');
+  const search = query.toString();
+  return `${lang === 'en' ? `${root}en/` : root}${search ? `?${search}` : ''}${window.location.hash}`;
+}
+
+// `lang` is given only at build time (scripts/prerender.mjs), where there is no address to read
+export function LanguageProvider({ lang: given, children }) {
+  const [lang, setLang] = useState(() => given ?? getInitialLang());
 
   // Runs before paint so Arabic visitors never see a left-to-right flash
   useLayoutEffect(() => {
@@ -25,10 +33,10 @@ export function LanguageProvider({ children }) {
     html.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = translations[lang]['meta.title'];
     document.querySelector('meta[name="description"]')?.setAttribute('content', translations[lang]['meta.desc']);
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      /* storage unavailable (private mode) */
+    // the switch changes the language in place, so the address follows it
+    const address = addressFor(lang);
+    if (address !== window.location.pathname + window.location.search + window.location.hash) {
+      window.history.replaceState(window.history.state, '', address);
     }
   }, [lang]);
 

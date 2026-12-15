@@ -6,15 +6,27 @@
   <title>سكاي سوفت Sky Soft | نظام ERP وبرامج الأعمال من مصر</title>
   <meta name="description" content="تقدّم سكاي سوفت نظام سكاي سوفت ERP، ومنصة سمارت ريبورتس، وتطبيق سمارت سيلز للمندوبين، وسكاي ماركت للمتاجر الإلكترونية، وأنظمة لمحلات الملابس والمطاعم. من مصر.">
   <!-- The site's one official address. The GitHub Pages copy carries this tag too, so search
-       engines credit skysoft-erb.com and not the copy. -->
+       engines credit skysoft-erb.com and not the copy. The English page, /en/, is made from this file
+       at build time (scripts/prerender.mjs), which swaps this address, the language, the title and the
+       descriptions for its own. -->
   <link rel="canonical" href="https://skysoft-erb.com/">
+  <!-- the same page in each language, so search shows Arabic searchers / and English searchers /en/ -->
+  <link rel="alternate" hreflang="ar" href="https://skysoft-erb.com/">
+  <link rel="alternate" hreflang="en" href="https://skysoft-erb.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://skysoft-erb.com/">
   <meta name="theme-color" content="#ffffff">
   <!-- Picks the light or dark theme before the first paint: ?theme=dark|light for a quick look,
-       then the visitor's last choice, then their system setting. src/theme.js takes over after. -->
+       then the visitor's last choice, then their system setting. src/theme.js takes over after.
+       It also decides motion (src/home/motion.js): on, unless the system asks for less of it;
+       ?motion=on|off overrides that. -->
   <script>
     (function () {
       var root = document.documentElement;
-      var theme = new URLSearchParams(location.search).get('theme');
+      var query = new URLSearchParams(location.search);
+      var motion = query.get('motion');
+      root.dataset.motion = motion === 'on' ||
+        (motion !== 'off' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) ? 'on' : 'off';
+      var theme = query.get('theme');
       try {
         if (theme !== 'dark' && theme !== 'light') theme = localStorage.getItem('skysoft-theme');
       } catch (e) {}

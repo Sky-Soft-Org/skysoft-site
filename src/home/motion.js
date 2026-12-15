@@ -6,11 +6,11 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.defaults({ ease: 'expo.out', duration: 0.8 });
 
 // Motion is on unless the visitor's system asks for less of it (Windows PCs set to "best performance"
-// ask for that too). ?motion=on|off overrides it, to check either case. home.css reads the answer
-// from <html data-motion>.
-const asked = new URLSearchParams(window.location.search).get('motion');
-const motion = asked === 'on' || (asked !== 'off' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-document.documentElement.dataset.motion = motion ? 'on' : 'off';
+// ask for that too). ?motion=on|off overrides it, to check either case. A script in index.html decides
+// before the first paint and marks <html data-motion>, which home.css reads too. When the page is
+// written into the HTML at build time (scripts/prerender.mjs) there is no browser, so no motion.
+const inBrowser = typeof document !== 'undefined';
+const motion = inBrowser && document.documentElement.dataset.motion === 'on';
 export const motionOk = () => motion;
 // shortcut: styles.css stops every animation under "reduce", which would also stop ?motion=on,
 // so that override drops those rules. Ordinary visits leave them alone.
@@ -24,6 +24,6 @@ if (motion) {
 }
 
 // Scroll positions were measured with the fallback font; measure again once the real one is in
-document.fonts.ready.then(() => ScrollTrigger.refresh());
+if (inBrowser) document.fonts.ready.then(() => ScrollTrigger.refresh());
 
 export { gsap, ScrollTrigger };
