@@ -12,7 +12,10 @@ const NAV_LINKS = [
 ];
 const NAV_IDS = new Set(NAV_LINKS.map(([href]) => href.slice(1)));
 
-export default function Header() {
+// On the homepage its links are the page's own sections. A product page (ProductPage.jsx) passes
+// `home`, the way up to its homepage, and `otherLang`, the other language's homepage: it has no twin
+// in the other language, so the language button is a plain link there.
+export default function Header({ home = '', otherLang }) {
   const { t, lang, toggleLang } = useLang();
   const [theme, toggleTheme] = useTheme();
   const [open, setOpen] = useState(false);
@@ -79,7 +82,7 @@ export default function Header() {
           {NAV_LINKS.map(([href, key]) => (
             <a
               key={key}
-              href={href}
+              href={home + href}
               onClick={close}
               aria-current={current === href.slice(1) ? 'true' : undefined}
             >
@@ -108,10 +111,10 @@ export default function Header() {
               engines find it; on the page itself it switches in place and the address follows */}
           <a
             className="lang-btn"
-            href={lang === 'ar' ? 'en/' : '../'}
+            href={otherLang ?? (lang === 'ar' ? 'en/' : '../')}
             hrefLang={lang === 'ar' ? 'en' : 'ar'}
             onClick={(e) => {
-              if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // a new tab or window opens that page itself
+              if (otherLang || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // a new tab or window opens that page itself
               e.preventDefault();
               toggleLang();
             }}

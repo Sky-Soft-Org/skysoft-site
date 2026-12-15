@@ -2,6 +2,7 @@ import { Brand } from '../components/Logo.jsx';
 import Icon from '../components/Icon.jsx';
 import { PRODUCTS } from '../data/products.js';
 import { PICK_EVENT } from '../data/showcase.js';
+import { PRODUCT_PAGES } from '../data/pages.js';
 import { COMPANY, whatsappUrl } from '../data/company.js';
 import { useLang } from '../i18n/LanguageContext.jsx';
 
@@ -28,8 +29,9 @@ export function Contact() {
   );
 }
 
-export function Footer() {
-  const { t } = useLang();
+// `home` leads from a product page up to its homepage (ProductPage.jsx); on the homepage it is empty
+export function Footer({ home = '' }) {
+  const { t, lang } = useLang();
   return (
     <footer className="footer ft">
       <div className="container foot-grid">
@@ -39,18 +41,20 @@ export function Footer() {
         </div>
         <div className="foot-col">
           <h2>{t('nav.products')}</h2>
-          {/* href scrolls to the showcase; the event opens this product's tab there */}
-          {PRODUCTS.map((p) => (
-            <a key={p.id} href="#live" onClick={() => window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: p.id }))}>{t(p.title)}</a>
+          {/* English: each product's own page. Arabic: href scrolls to the showcase, and the event opens
+              this product's tab there */}
+          {PRODUCTS.map((p) => (lang === 'en'
+            ? <a key={p.id} href={`${home}${PRODUCT_PAGES[p.id].slug}/`}>{t(p.title)}</a>
+            : <a key={p.id} href="#live" onClick={() => window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: p.id }))}>{t(p.title)}</a>
           ))}
-          <a href="#custom">{t('custom.name')}</a>
+          <a href={`${home}#custom`}>{t('custom.name')}</a>
         </div>
         <div className="foot-col">
           <h2>{t('foot.company')}</h2>
-          <a href="#about">{t('foot.about2')}</a>
-          <a href="#clients">{t('home.clients')}</a>
-          <a href="#process">{t('foot.process')}</a>
-          <a href="#faq">{t('foot.faq')}</a>
+          <a href={`${home}#about`}>{t('foot.about2')}</a>
+          <a href={`${home}#clients`}>{t('home.clients')}</a>
+          <a href={`${home}#process`}>{t('foot.process')}</a>
+          <a href={`${home}#faq`}>{t('foot.faq')}</a>
         </div>
         <div className="foot-col">
           <h2>{t('nav.contact')}</h2>

@@ -201,6 +201,38 @@ html:has(.pw[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .pw-foot:has(.pw-more ~ .pw-more) .btn { flex-basis: 100%; } /* both app stores share the line under it */
 }
 
+/* ---------- A product's own page (ProductPage.jsx): the product window's parts, laid out as a page ---------- */
+.px-info .px-page { display: flex; width: fit-content; margin-top: 10px; }
+@media (max-width: 1023.98px) { .px-info .px-page { margin-inline: auto; } }
+.pp-crumbs { display: flex; flex-wrap: wrap; gap: 4px 10px; padding-top: 22px; font-size: var(--text-sm); color: var(--muted); }
+.pp-crumbs a { color: var(--muted); }
+.pp-crumbs a:hover { color: var(--blue); }
+.pp-crumbs [aria-current] { color: var(--ink-2); }
+.pp-head { padding-block: 28px 36px; }
+.pp-kind { font-size: var(--text-sm); font-weight: 600; color: var(--blue); }
+.pp-head h1 { margin-top: 6px; font-family: var(--display); }
+.pp-line { margin-top: 14px; max-width: 32em; font-size: var(--text-md); color: var(--ink-2); }
+.pp-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 24px; }
+.pp-sky { --stage-h: clamp(260px, 56svh, 520px); }
+.pp-sky .dev { width: min(100%, var(--stage-max), (var(--stage-h) - var(--stage-fixed)) * var(--stage-ratio)); }
+.pp-sky .live-browser, .pp-sky .live-app { box-shadow: var(--lift); }
+/* the window's parts sit inside the page's container, which has its own side margins */
+.pp-body { padding-block: 12px var(--pad); }
+.pp-body :is(.pw-intro, .pw-h, .pw-features, .pw-gallery) { padding-inline: 0; }
+.pp-body .pw-link { margin-inline: 0; }
+.pp-body .pw-link h2 { font-size: var(--text-base); font-weight: 600; letter-spacing: 0; color: var(--ink); }
+.pp-body .pw-h { font-size: var(--text-xl); }
+.pp-others { display: grid; gap: 12px; margin-top: 16px; padding: 0; list-style: none; }
+.pp-others a {
+  display: flex; align-items: flex-start; gap: 14px; height: 100%; padding: 16px 18px;
+  border: 1px solid var(--soft-line); border-radius: var(--r-m); color: var(--ink-2); transition: border-color .2s;
+}
+.pp-others a:hover { border-color: var(--blue); }
+.pp-others .ico { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--blue); }
+.pp-others b { display: block; color: var(--ink); }
+@media (min-width: 640px) { .pp-others { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .pp-others { grid-template-columns: repeat(3, 1fr); } }
+
 /* ---------- One device at a time on phones (systems and product window) ---------- */
 @media (max-width: 767.98px) {
   /* web products: their phone version alone, its top half, fading out at the bottom */

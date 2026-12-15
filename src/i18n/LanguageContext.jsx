@@ -22,7 +22,8 @@ function addressFor(lang) {
   return `${lang === 'en' ? `${root}en/` : root}${search ? `?${search}` : ''}${window.location.hash}`;
 }
 
-// `lang` is given only at build time (scripts/prerender.mjs), where there is no address to read
+// `lang` is given at build time (scripts/prerender.mjs), where there is no address to read, and on a
+// product page (main.jsx), which is in English only and keeps its own address, title and description
 export function LanguageProvider({ lang: given, children }) {
   const [lang, setLang] = useState(() => given ?? getInitialLang());
 
@@ -31,6 +32,7 @@ export function LanguageProvider({ lang: given, children }) {
     const html = document.documentElement;
     html.lang = lang;
     html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    if (given) return;
     document.title = translations[lang]['meta.title'];
     document.querySelector('meta[name="description"]')?.setAttribute('content', translations[lang]['meta.desc']);
     // the switch changes the language in place, so the address follows it
@@ -38,7 +40,7 @@ export function LanguageProvider({ lang: given, children }) {
     if (address !== window.location.pathname + window.location.search + window.location.hash) {
       window.history.replaceState(window.history.state, '', address);
     }
-  }, [lang]);
+  }, [lang, given]);
 
   const t = useCallback(
     (key) => {

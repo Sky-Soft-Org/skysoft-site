@@ -6,11 +6,20 @@ import './home/home.css';
 import { LanguageProvider } from './i18n/LanguageContext.jsx';
 // The homepage (src/home). The page before it is App.jsx, still here: importing App instead brings it back.
 import Home from './home/Home.jsx';
+import ProductPage from './home/ProductPage.jsx';
+import { PRODUCT_PAGES } from './data/pages.js';
 
-createRoot(document.getElementById('root')).render(
+// A product's own page says which product it is on its root (scripts/prerender.mjs);
+// on the dev server, ?product=erp opens one
+const root = document.getElementById('root');
+const product = root.dataset.product || new URLSearchParams(window.location.search).get('product');
+
+createRoot(root).render(
   <StrictMode>
-    <LanguageProvider>
-      <Home />
-    </LanguageProvider>
+    {PRODUCT_PAGES[product] ? (
+      <LanguageProvider lang="en"><ProductPage id={product} /></LanguageProvider>
+    ) : (
+      <LanguageProvider><Home /></LanguageProvider>
+    )}
   </StrictMode>,
 );
