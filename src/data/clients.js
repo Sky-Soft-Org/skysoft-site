@@ -9,15 +9,22 @@ export const TIERS = [
   'far', // outside the Middle East
 ];
 
-//   lon, lat  the pin; for 'main' places, the edge of the country the name sits against
+//   lon, lat  the pin; for 'main' places, near the edge of the country the name sits against
 //   label     where the name sits around the pin: center | up | down | left | right
 //             (map directions, so they stay put in Arabic)
-//   sm        the same, on phones
+//   sm        the same, on phones; none hides the name there, and the key under the map
+//             names the place instead (the Gulf is too small on a phone for every name)
+//   dot       a region place too small to see filled in, so it keeps a dot (Bahrain)
 export const PLACES = [
-  { id: 'eg', tier: 'main', lon: 24.6, lat: 26.6, label: 'left', sm: 'left' },
-  { id: 'sa', tier: 'main', lon: 45, lat: 17, label: 'down', sm: 'down' },
-  { id: 'jo', tier: 'region', lon: 36.6, lat: 31.1, label: 'up', sm: 'up' },
-  { id: 'ae', tier: 'region', lon: 54.2, lat: 23.9, label: 'right', sm: 'up' },
+  { id: 'eg', tier: 'main', lon: 26.5, lat: 24, label: 'down', sm: 'down' },
+  { id: 'sa', tier: 'main', lon: 45, lat: 16, label: 'down', sm: 'down' },
+  // the rest of the Arab world, west to east
+  { id: 'ly', tier: 'region', lon: 17.5, lat: 27, label: 'center', sm: 'center' },
+  { id: 'jo', tier: 'region', lon: 36, lat: 31.1, label: 'up', sm: 'up' },
+  { id: 'bh', tier: 'region', lon: 50.55, lat: 26.05, label: 'up', sm: 'none', dot: true },
+  { id: 'qa', tier: 'region', lon: 51.6, lat: 25.9, label: 'right', sm: 'none' },
+  { id: 'ae', tier: 'region', lon: 54.3, lat: 23.5, label: 'down', sm: 'up' },
+  { id: 'om', tier: 'region', lon: 59.5, lat: 21, label: 'right', sm: 'center' },
   { id: 'br', tier: 'far', lon: -51.5, lat: -11, label: 'right', sm: 'right' },
   { id: 'gw', tier: 'far', lon: -15.1, lat: 12, label: 'left', sm: 'left' },
   // which Congo was not said: this spot on the river sits between Brazzaville and Kinshasa

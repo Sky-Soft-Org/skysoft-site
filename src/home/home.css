@@ -286,6 +286,12 @@ html:has(.pw[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .cl-key { grid-area: key; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; font-size: var(--text-sm); color: var(--ink-2); }
   .cl-key span { display: inline-flex; align-items: center; gap: 12px; }
   .cl-key i { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px var(--halo); }
+  .cl-key .cl-more-sm { display: none; }
+}
+/* phones: the map has no room for Qatar's and Bahrain's names (sm: 'none' in src/data/clients.js), so the key names them */
+@media (max-width: 767.98px) {
+  .cl-key .cl-more { display: none; }
+  .cl-key .cl-more-sm { display: inline-flex; }
 }
 @media (min-width: 1024px) { .clients .s-head { margin-bottom: 24px; } }
 

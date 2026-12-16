@@ -28,17 +28,17 @@ export default function Clients() {
         <div className="smap" role="img" aria-label={t('clients.mapAlt')} style={FRAME} data-reveal data-pop=".cl-home, .pin">
           <svg viewBox={`0 0 ${SHAPES.width} ${SHAPES.height}`} aria-hidden="true" focusable="false">
             <path className="smap-land" d={SHAPES.land} />
-            <path className="smap-region" d={SHAPES.jo + SHAPES.ae} />
+            <path className="smap-region" d={PLACES.filter((p) => p.tier === 'region').map((p) => SHAPES[p.id]).join('')} />
             <path className="smap-main" d={SHAPES.eg + SHAPES.sa} />
           </svg>
           <span className="cl-home" style={at(HOME)} />
           {PLACES.map((p) => (
-            <span key={p.id} className={`pin pin-${p.tier} ${p.id === 'gw' ? 'at-down sm-down' : `at-${p.label} sm-${p.sm}`}`} data-place={p.id} style={at(point(p.lon, p.lat))}>
+            <span key={p.id} className={`pin pin-${p.tier} ${p.dot ? 'pin-dot ' : ''}${p.id === 'gw' ? 'at-down sm-down' : `at-${p.label} sm-${p.sm}`}`} data-place={p.id} style={at(point(p.lon, p.lat))}>
               <span className="pin-text">{t(`place.${p.id}`)}</span>
             </span>
           ))}
         </div>
-        <p className="cl-key" data-reveal><span><i aria-hidden="true" />{t('clients.hq')}</span> <span>{t('home.clients.more')}</span></p>
+        <p className="cl-key" data-reveal><span><i aria-hidden="true" />{t('clients.hq')}</span> <span className="cl-more">{t('home.clients.more')}</span><span className="cl-more-sm">{t('home.clients.moreSm')}</span></p>
 
         <ol className="tiers" data-reveal data-stagger>
           {TIERS.map((id) => (

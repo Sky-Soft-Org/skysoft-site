@@ -39,7 +39,7 @@
   --map-dot: #B9D3E6; /* land on the dotted map */
   --map-land: #D4E5F1; /* land on the simple map */
   --map-main: #0454BF; /* Egypt and Saudi Arabia on the simple map */
-  --map-region: #8DC1EA; /* Jordan and the UAE on the simple map */
+  --map-region: #8DC1EA; /* the other Arab client countries on the simple map */
   /* the "systems at work" band: the ERP's pale sky, a shade deeper at the top */
   --band-top: #D9EEFA;
   --band-bottom: #EEF7FC;
@@ -701,6 +701,7 @@ html[dir="rtl"] .live-url { text-align: right; }
   .sm-down .pin-text { inset: var(--gap) auto auto 0; transform: translateX(-50%); text-align: center; }
   .sm-left .pin-text { inset: 0 var(--gap) auto auto; transform: translateY(-50%); text-align: right; }
   .sm-right .pin-text { inset: 0 auto auto var(--gap); transform: translateY(-50%); text-align: left; }
+  .sm-none .pin-text, .smap .sm-none::before { display: none; } /* no room: the key under the map names it */
 }
 
 /* the simple map: solid shapes from Brazil to the Gulf, no borders drawn;
@@ -716,7 +717,9 @@ html[dir="rtl"] .live-url { text-align: right; }
 .smap-main, .smap-region { stroke: var(--map-bg); stroke-width: 1.2; stroke-linejoin: round; }
 .smap-main { fill: var(--map-main); }
 .smap-region { fill: var(--map-region); }
-.smap .pin-region::before { display: none; } /* filled in, so no pin */
+.smap .pin-region:not(.pin-dot)::before { display: none; } /* filled in, so no pin */
+/* Bahrain: too small to see filled in, so a small dot in the fill's colour */
+.smap .pin-dot::before { left: -3.5px; top: -3.5px; width: 7px; height: 7px; background: var(--map-region); box-shadow: 0 0 0 1.5px var(--map-bg); }
 
 /* the list: one row per region, most clients first, the places as small tags */
 .tiers { grid-area: tiers; border-top: 1px solid var(--line-2); }

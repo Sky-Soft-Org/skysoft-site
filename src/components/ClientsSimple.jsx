@@ -4,7 +4,7 @@ import { PLACES } from '../data/clients.js';
 import { ClientsHead, equalEarth, Pin, Tiers } from './ClientsParts.jsx';
 
 // The simple design: a plain map from Brazil to the Gulf with no borders drawn. Egypt and
-// Saudi Arabia are filled deep blue, Jordan and the UAE light blue, and the countries further
+// Saudi Arabia are filled deep blue, the other Arab countries light blue, and the countries further
 // away get a pin. Beside it, the places grouped by region, with the same colours.
 
 const pct = (v) => `${(v * 100).toFixed(3)}%`;
@@ -33,7 +33,7 @@ export default function ClientsSimple() {
       <div className="smap" role="img" aria-label={t('clients.mapAlt')} style={FRAME}>
         <svg viewBox={`0 0 ${SHAPES.width} ${SHAPES.height}`} aria-hidden="true" focusable="false">
           <path className="smap-land" d={SHAPES.land} />
-          <path className="smap-region" d={SHAPES.jo + SHAPES.ae} />
+          <path className="smap-region" d={PLACES.filter((p) => p.tier === 'region').map((p) => SHAPES[p.id]).join('')} />
           <path className="smap-main" d={SHAPES.eg + SHAPES.sa} />
         </svg>
         {PLACES.map((p) => (

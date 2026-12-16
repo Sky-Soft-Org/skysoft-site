@@ -62,7 +62,7 @@ export function Tiers() {
 export function Pin({ place, style }) {
   const { t } = useLang();
   return (
-    <span className={`pin pin-${place.tier} at-${place.label} sm-${place.sm}`} style={style}>
+    <span className={`pin pin-${place.tier} ${place.dot ? 'pin-dot ' : ''}at-${place.label} sm-${place.sm}`} style={style}>
       <span className="pin-text">{t(`place.${place.id}`)}</span>
     </span>
   );
