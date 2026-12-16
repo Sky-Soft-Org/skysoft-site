@@ -5,7 +5,7 @@
 // Most clients first
 export const TIERS = [
   'main', // Egypt and Saudi Arabia: most of the clients
-  'region', // elsewhere in the Middle East
+  'region', // the rest of the Arab world
   'far', // outside the Middle East
 ];
 
