@@ -202,8 +202,6 @@ html:has(.pw[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 
 /* ---------- A product's own page (ProductPage.jsx): the product window's parts, laid out as a page ---------- */
-.px-info .px-page { display: flex; width: fit-content; margin-top: 10px; }
-@media (max-width: 1023.98px) { .px-info .px-page { margin-inline: auto; } }
 .pp-crumbs { display: flex; flex-wrap: wrap; gap: 4px 10px; padding-top: 22px; font-size: var(--text-sm); color: var(--muted); }
 .pp-crumbs a { color: var(--muted); }
 .pp-crumbs a:hover { color: var(--blue); }

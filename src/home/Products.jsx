@@ -4,7 +4,6 @@ import { useLang } from '../i18n/LanguageContext.jsx';
 import { gsap, motionOk } from './motion.js';
 import { PICK_EVENT } from '../data/showcase.js';
 import { productsIn } from './products.js';
-import { PRODUCT_PAGES } from '../data/pages.js';
 import Devices from './Devices.jsx';
 import ProductWindow from './ProductWindow.jsx';
 
@@ -97,8 +96,6 @@ export default function Products() {
             <h3>{t(item.name)}</h3>
             <p>{item.line}</p>
             <button type="button" className="btn btn-primary" ref={opener} onClick={() => setOpen(true)}>{t('home.details')}</button>
-            {/* the product's own page; there are English ones only */}
-            {lang === 'en' && <a className="pw-more px-page" href={`${PRODUCT_PAGES[item.id].slug}/`}>{t('pp.page').replace('{x}', t(item.name))}</a>}
           </div>
           <div className="px-stage"><Devices item={item} on={onScreen} /></div>
         </div>
