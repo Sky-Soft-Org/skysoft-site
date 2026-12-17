@@ -129,7 +129,7 @@ html[lang="en"] :is(main h1, main h2, .pw h2) { font-weight: 700; line-height: 1
 .px .dev { width: min(100%, var(--stage-max), (var(--stage-h) - var(--stage-fixed)) * var(--stage-ratio)); }
 .px { --stage-h: clamp(280px, 100svh - 420px, 460px); }
 .px .live-browser, .px .live-app { box-shadow: var(--lift); }
-.dev .phone { box-shadow: var(--lift); }
+.dev .phone { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 0 0 1px var(--bezel-ring), var(--lift); }
 @media (max-width: 1023.98px) {
   /* the six names in one row that slides sideways */
   .px-tabs { display: flex; gap: 8px; margin-inline: calc(var(--gutter, 16px) * -1); padding-inline: var(--gutter, 16px); overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 16px; }
@@ -236,8 +236,8 @@ html:has(.pw[open]) { overflow: hidden; scrollbar-gutter: stable; }
   /* web products: their phone version alone, its top half, fading out at the bottom */
   .dev.live-stage-browser { width: 220px; height: 280px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
   .dev .live-browser { display: none; }
-  .dev.live-stage-browser .phone { position: relative; inset: auto; width: 100%; padding: 7px; border-radius: 30px; box-shadow: none; }
-  .dev .shot-phone { border-radius: 23px; }
+  .dev.live-stage-browser .phone { position: relative; inset: auto; width: 100%; padding: 4px; border-radius: 30px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 0 0 1px var(--bezel-ring); }
+  .dev .shot-phone { border-radius: 26px; }
   .dev:is(.live-stage-app, .live-stage-landscape) { width: 100%; }
 }
 .dev :is(.shot-page, .shot-frame) { animation: none; } /* screens stay still, unless: */

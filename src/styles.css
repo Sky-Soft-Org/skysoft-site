@@ -46,8 +46,8 @@
   --band-glow: rgba(1, 205, 254, .26);
   --band-line: rgba(0, 54, 141, .16); /* rule over each product tab */
   --shot-shadow: 0 2px 6px rgba(0, 22, 133, .06), 0 40px 80px -40px rgba(0, 54, 141, .45);
-  --bezel: #0A1A45; /* the phone's frame */
-  --bezel-ring: rgba(0, 22, 133, .1);
+  --bezel: #111318; /* the phone's frame */
+  --bezel-ring: rgba(16, 19, 24, .18);
 }
 
 /* Dark theme: the ERP's navy, deepened to near black, with lighter blues so links and icons stay readable */
@@ -81,7 +81,7 @@
   --band-glow: rgba(1, 205, 254, .14);
   --band-line: rgba(255, 255, 255, .14);
   --shot-shadow: 0 48px 90px -40px rgba(0, 0, 0, .7);
-  --bezel: #050A18;
+  --bezel: #07080B;
   --bezel-ring: rgba(255, 255, 255, .16);
 }
 
@@ -487,7 +487,7 @@ html[dir="rtl"] .live-url { text-align: right; }
    it may take (--stage-h), as (height - fixed part) x ratio:
      browser + phone: browser 85% wide at 1440:900 + its 40px bar + a 7% overhang for the phone
      Windows app: 1024:549, never past its real 1024px width
-     phone held sideways: 1024:526 inside a 12px/16px frame, 720px at most */
+     phone held sideways: 1024:526 inside a 6px frame, 720px at most */
 .live-stage { --stage-ratio: 1.663; --stage-fixed: 40px; --stage-max: 2000px; position: relative; }
 /* margins in % follow the stage's own width, so the layout holds at any stage size */
 .live-stage-browser .live-browser { width: 85%; margin-bottom: 7%; }
@@ -501,21 +501,22 @@ html[dir="rtl"] .live-url { text-align: right; }
   box-shadow: var(--shot-shadow), 0 0 0 1px var(--line-2);
 }
 .shot-app { aspect-ratio: 1024 / 549; }
+/* A current phone: a very thin black frame with a light rim */
 .phone {
   position: absolute; inset-inline-end: 0; bottom: 0; width: 24%;
-  padding: 7px; border-radius: 30px; background: var(--bezel);
-  box-shadow: 0 0 0 1px var(--bezel-ring), 0 30px 60px -24px rgba(0, 22, 80, .55);
+  padding: 4px; border-radius: 30px; background: var(--bezel);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 0 0 1px var(--bezel-ring), 0 30px 60px -24px rgba(0, 22, 80, .55);
 }
 /* Smart Sales: phone held sideways, centered on the stage */
 .phone-landscape {
   position: relative; inset: auto; width: min(100%, 720px); margin-inline: auto;
-  padding: 12px 16px; border-radius: 28px;
+  padding: 6px; border-radius: 26px;
 }
 /* isolate: a bar that covers the whole screen (Sky Restaurant's app shell) stays under the phone */
 .shot { position: relative; overflow: hidden; background: #fff; isolation: isolate; }
 .shot-desktop { aspect-ratio: 1440 / 900; }
-.shot-phone { aspect-ratio: 390 / 844; border-radius: 23px; }
-.shot-phone-landscape { aspect-ratio: 1024 / 526; border-radius: 18px; }
+.shot-phone { aspect-ratio: 390 / 844; border-radius: 26px; }
+.shot-phone-landscape { aspect-ratio: 1024 / 526; border-radius: 20px; }
 .shot img { display: block; width: 100%; height: auto; }
 .shot-page { position: absolute; inset: 0 0 auto; }
 .shot-still { transform-origin: 50% 35%; }
@@ -527,10 +528,10 @@ html[dir="rtl"] .live-url { text-align: right; }
 /* phones: the browser takes the full width and the phone stands bigger in front of it */
 @media (max-width: 639.98px) {
   .live-stage-browser .live-browser { width: 100%; margin-bottom: 32%; }
-  .phone { width: 36%; padding: 5px; border-radius: 22px; }
-  .phone-landscape { width: 100%; padding: 8px 12px; border-radius: 22px; }
-  .shot-phone { border-radius: 17px; }
-  .shot-phone-landscape { border-radius: 14px; }
+  .phone { width: 36%; padding: 3px; border-radius: 22px; }
+  .phone-landscape { width: 100%; padding: 4px; border-radius: 20px; }
+  .shot-phone { border-radius: 19px; }
+  .shot-phone-landscape { border-radius: 16px; }
 }
 /* Up to 1279px the screens sit over the words, as wide as the page allows */
 @media (max-width: 1279.98px) { .live-stage { order: -1; } }
