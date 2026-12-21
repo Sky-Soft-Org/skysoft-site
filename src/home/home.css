@@ -13,17 +13,8 @@
   --r-l: 24px;
   --lift: 0 1px 2px rgba(16, 40, 80, .05), 0 18px 40px -24px rgba(16, 40, 80, .22);
   --pad: clamp(56px, 8vw, 104px);
-  /* the hero's sky and street */
+  /* the hero's sky */
   --sky: linear-gradient(180deg, #E8F1FC 0%, #F3F8FE 55%, #FDFEFF 100%);
-  --st-far: #E1ECF8;
-  --st-ground: #EEF4FB;
-  --st-ground-line: #BCD1EB;
-  --st-wall: #fff;
-  --st-edge: #9AB7DF;
-  --st-pale: #D3E3F6; /* awnings, trees */
-  --st-window: #E7F0FC;
-  --st-window-edge: #B5CBEA;
-  --st-sign: var(--blue);
   /* the product window */
   --pw-shadow: 0 40px 90px -30px rgba(16, 40, 80, .45);
   --pw-backdrop: rgba(20, 35, 70, .45);
@@ -36,15 +27,6 @@
   --halo: rgba(106, 174, 255, .2);
   --lift: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 40px -24px rgba(0, 0, 0, .7);
   --sky: linear-gradient(180deg, #10203F 0%, #0C1832 55%, #0A1226 100%);
-  --st-far: #13223F;
-  --st-ground: #0E182F;
-  --st-ground-line: #2A3E66;
-  --st-wall: #12213F;
-  --st-edge: #3E5A8C;
-  --st-pale: #1D3260;
-  --st-window: #1E3563; /* lights on in the windows, a shade brighter than the walls */
-  --st-window-edge: #36507F;
-  --st-sign: var(--btn);
   --pw-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8);
   --pw-backdrop: rgba(2, 6, 16, .65);
 }
@@ -56,7 +38,7 @@ main > section[id] { scroll-margin-top: 0; } /* the padding above already clears
 /* The page's text is already in the HTML (scripts/prerender.mjs) inside [data-pre], which React replaces as
    it starts. With motion on, the parts that make an entrance wait hidden in that copy, so they don't show,
    vanish and then come in. */
-[data-motion="on"] [data-pre] :is(.h-copy, .h-street, [data-reveal]) { opacity: 0; }
+[data-motion="on"] [data-pre] :is(.h-copy, .h .erp, [data-reveal]) { opacity: 0; }
 /* clipped here and not on body: body hands its overflow to the window, which could then still be dragged sideways */
 #root { overflow-x: clip; }
 main h1, main h2, .pw h2 { font-family: var(--display); font-weight: 600; color: var(--ink); }
@@ -68,44 +50,53 @@ html[lang="en"] :is(main h1, main h2, .pw h2) { font-weight: 700; line-height: 1
 .s-head p { margin-top: 10px; max-width: 36em; font-size: var(--text-md); color: var(--muted); }
 .s-head .text-link { display: inline-block; margin-top: 12px; }
 
-/* ---------- Hero: the words, and a street of businesses under one sky ---------- */
-.h { overflow: clip; text-align: center; background: var(--sky); }
-.h-copy { display: grid; justify-items: center; padding-block: 36px 28px; }
-.h h1 { font-size: clamp(2.125rem, 1.2rem + 3.4vw, 3.75rem); line-height: 1.3; max-width: 9em; }
-.h-lead { margin-top: 14px; max-width: 34em; font-size: var(--text-md); color: var(--ink-2); }
-.h-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
-.h-proof { margin-top: 16px; font-size: var(--text-sm); color: var(--muted); }
+/* ---------- Hero: who Sky Soft is, and its program's screen with the six systems on it ---------- */
+.h { overflow: clip; background: var(--sky); }
+.h-grid { display: grid; gap: 28px; padding-block: 32px 44px; }
+.h-copy { min-width: 0; }
+.h h1 { font-size: clamp(2.125rem, 1.2rem + 3.4vw, 3.75rem); line-height: 1.3; white-space: pre-line; }
+.h-lead { margin-top: 12px; max-width: 32em; font-size: var(--text-md); color: var(--ink-2); }
+.h-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.h-proof { margin-top: 14px; font-size: var(--text-sm); color: var(--muted); }
 .h-proof b { color: var(--ink); font-weight: 600; }
-/* the street keeps its proportions: on narrow screens it is wider than the screen and only its middle shows */
-.h-street { --sh: 170px; /* phones: just the three shops */ display: block; height: var(--sh); width: calc(var(--sh) * 1600 / 260); margin-inline: calc(50% - var(--sh) * 800 / 260); overflow: visible; }
-.st-far rect { fill: var(--st-far); }
-.st-ground { fill: var(--st-ground); }
-.st-ground-line { fill: none; stroke: var(--st-ground-line); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.st-b { fill: var(--st-wall); stroke: var(--st-edge); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.st-awn { fill: var(--st-pale); }
-.st-stripes { fill: url(#st-stripes); }
-.st-stripe-a { fill: var(--st-wall); }
-.st-stripe-b { fill: var(--st-pale); }
-.st-w { fill: var(--st-window); stroke: var(--st-window-edge); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
-.st-line, .st-trunk { fill: none; stroke: var(--st-window-edge); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
-.st-trunk { stroke: var(--st-edge); stroke-width: 1.75; }
-.st-tree { fill: var(--st-pale); }
-.st-sign, .st-stripe { fill: var(--st-sign); }
-.st-glyph { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } /* white on the blue sign in both themes */
+/* the program's screen: styles.css draws the frame, which stays light in the dark theme, as the program is */
+.h .erp { width: 100%; box-shadow: var(--lift); }
+.h .erp-main { position: relative; overflow: hidden; padding: 28px 24px 44px; }
+.h-logo { position: relative; display: block; width: min(100%, 300px); direction: ltr; }
+.h-logo img { display: block; width: 100%; height: auto; clip-path: inset(0 0 0 37%); } /* all but the S, which ends at 36% */
+.h-logo svg { position: absolute; top: 0; left: 0; width: calc(180% / 4.95); height: auto; overflow: visible; }
+/* the blue sweep in the program's corner, on the side away from the list */
+.h-sweep { --sw: min(130%, 660px); position: absolute; inset-inline-start: calc(var(--sw) * -.42); bottom: 0; width: var(--sw); aspect-ratio: 1; margin-bottom: calc(var(--sw) * -.75); border-radius: 50%; background: linear-gradient(#01CDFE 0%, #02A5EE 9%, #0454BF 26%); }
+.h .erp-fav { padding: 6px 14px; font-size: var(--text-sm); font-weight: 600; }
+.h .erp-side ul { gap: 0; padding: 4px 0; font-weight: 400; }
+.h .erp-side li { overflow: visible; white-space: normal; }
+.h .erp-side a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 14px; line-height: 1.45; transition: background-color .2s; }
+.h .erp-side a:hover { background: #DCEBFA; }
+.h .erp-side a:focus-visible { outline-offset: -3px; }
+.h .erp-side .ico { color: var(--blue); }
+.h .erp-side b { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
+.h .erp-side span span { font-size: var(--text-xs); color: var(--muted); }
 @media (max-width: 639.98px) {
   .h-more { display: none; } /* phones: the short version of the intro */
-  .h-cta { align-self: stretch; }
   .h-cta .btn { flex: 1 1 auto; }
+  /* the logo above, then the systems in two columns */
+  .h .erp :is(.erp-menu, .erp-day, .erp-date) { display: none; }
+  .h .erp-body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .h .erp-main { padding: 20px 24px 34px; }
+  .h-logo { width: 190px; }
+  .h-sweep { --sw: 110%; margin-bottom: calc(var(--sw) * -.87); }
+  .h .erp-side { border-inline-start: 0; }
+  .h .erp-side ul { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 640px) {
+  .h .erp-body { grid-template-columns: minmax(0, 1fr) clamp(210px, 36%, 270px); }
 }
 @media (min-width: 768px) {
-  .h-copy { padding-block: 56px 36px; }
-  .h h1 { max-width: none; }
-  .h-street { --sh: 190px; }
+  .h-grid { gap: 40px; padding-block: 48px 64px; }
 }
 @media (min-width: 1024px) {
-  .h-copy { padding-block: clamp(48px, 6vh, 80px) clamp(28px, 4vh, 44px); }
-  /* full width from here on; past 1600px the drawing stays at its own size and the ground runs on */
-  .h-street { width: 100%; height: min(260px, 100vw * 260 / 1600); margin-inline: 0; }
+  .h-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 96px); align-items: center; padding-block: clamp(36px, 6vh, 72px) clamp(48px, 8vh, 88px); }
+  .h h1 { font-size: clamp(2.25rem, 3.9vw, 4rem); }
 }
 
 /* ---------- The six systems ---------- */
