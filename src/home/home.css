@@ -293,6 +293,34 @@ html:has(.pw[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 @media (min-width: 1024px) { .clients .s-head { margin-bottom: 24px; } }
 
+/* the bar of clients' logos under the map (LogoBar.jsx) */
+.lb { --card: 176px; --gap: 16px; margin-top: clamp(32px, 5vw, 56px); }
+.lb-title { margin-bottom: 16px; text-align: center; font-weight: 600; color: var(--ink-2); }
+.lb-window { overflow: hidden; }
+.lb-track { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+/* white in the dark theme too: the logos are drawn for white paper */
+.lb-track li { flex: none; display: grid; place-items: center; width: var(--card); height: 112px; border: 1px solid var(--soft-line); border-radius: var(--r-m); background: #fff; }
+.lb-track img { max-width: calc(100% - 36px); max-height: 80px; }
+/* a logo with a colour of its own behind it covers its card */
+.lb-track .lb-fill { overflow: hidden; }
+.lb-track .lb-fill img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+[data-motion="off"] .lb-copy { display: none; }
+/* laid out left to right in both languages, so only the direction of travel changes with the language */
+[data-motion="on"] .lb-window {
+  direction: ltr;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+[data-motion="on"] .lb-track { flex-wrap: nowrap; justify-content: flex-start; width: max-content; animation: lb-pass calc(var(--run) * 5s) linear infinite; }
+html[lang="en"] .lb-track { animation-direction: reverse; }
+.lb-window:hover .lb-track { animation-play-state: paused; }
+@keyframes lb-pass { to { transform: translateX(calc(var(--run) * -1 * (var(--card) + var(--gap)))); } }
+@media (max-width: 767.98px) {
+  .lb { --card: 136px; --gap: 12px; }
+  .lb-track li { height: 92px; }
+  .lb-track img { max-width: calc(100% - 28px); max-height: 66px; }
+}
+
 /* ---------- Why Sky Soft ---------- */
 #about.wy { padding-block: var(--pad); background: var(--soft); }
 .wy-grid { display: grid; gap: 28px; }

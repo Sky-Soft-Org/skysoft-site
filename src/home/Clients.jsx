@@ -2,6 +2,7 @@ import { equalEarth } from '../components/ClientsParts.jsx';
 import { SHAPES } from '../data/worldShapes.js';
 import { HQ, PLACES, TIERS } from '../data/clients.js';
 import { useLang } from '../i18n/LanguageContext.jsx';
+import LogoBar from './LogoBar.jsx';
 
 // The live page's simple map, with the head office marked in Giza
 
@@ -57,6 +58,7 @@ export default function Clients() {
           ))}
         </ol>
       </div>
+      <LogoBar />
     </section>
   );
 }
