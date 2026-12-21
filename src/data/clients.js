@@ -31,8 +31,8 @@ export const PLACES = [
   { id: 'cg', tier: 'far', lon: 15.3, lat: -4.3, label: 'right', sm: 'right' },
 ];
 
-// The head office in Mansoura: Egypt and Saudi Arabia glow out from here on the dotted map
-export const HQ = { lon: 31.38, lat: 31.04 };
+// The head office in Hadayek El Ahram, Giza: Egypt and Saudi Arabia glow out from here on the dotted map
+export const HQ = { lon: 31.1, lat: 29.97 };
 
 // What phones show of the dotted map: the part of the world from Brazil to the Gulf
 export const PHONE_VIEW = { west: -62, east: 64, north: 44, south: -36 };

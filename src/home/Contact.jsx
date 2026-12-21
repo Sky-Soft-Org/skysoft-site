@@ -61,7 +61,11 @@ export function Footer({ home = '' }) {
           <a href={COMPANY.phoneHref} className="ltr">{COMPANY.phone}</a>
           <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">{t('ch.whatsapp')}</a>
           {COMPANY.email && <a href={`mailto:${COMPANY.email}`} className="ltr">{COMPANY.email}</a>}
-          <span>{t('foot.addr')}</span>
+          {/* the offices; index.html's structured data names the same two */}
+          <address className="ft-places">
+            <p><b>{t('foot.hq')}</b>{t('foot.hqAddr')}</p>
+            <p><b>{t('foot.samannoud')}</b>{t('foot.samannoudAddr')}</p>
+          </address>
         </div>
       </div>
       <div className="container foot-bottom"><span>{t('foot.copy')}</span></div>

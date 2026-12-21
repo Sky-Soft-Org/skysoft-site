@@ -342,11 +342,13 @@ html:has(.pw[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 /* ---------- Footer ---------- */
 .ft { border-top: 1px solid var(--soft-line); }
+.ft-places { display: grid; gap: 12px; padding-top: 9px; font-style: normal; line-height: 1.6; color: var(--muted); }
+.ft-places b { display: block; font-weight: 600; color: var(--ink-2); }
 @media (max-width: 639.98px) {
   .ft { padding-block: 36px 24px; }
   .ft .foot-grid { grid-template-columns: 1fr 1fr; gap: 26px 20px; }
   .ft .foot-brand { display: none; }
   .ft .foot-col:last-child { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; }
-  .ft .foot-col:last-child h2 { width: 100%; margin: 0; }
+  .ft .foot-col:last-child :is(h2, .ft-places) { width: 100%; margin: 0; }
   .ft .foot-bottom { margin-top: 20px; }
 }

@@ -662,7 +662,7 @@ html[dir="rtl"] .live-url { text-align: right; }
 }
 
 /* the dotted map: a dotted world, Egypt and Saudi Arabia lit in the splash screen's
-   cyan-to-royal sweep, brightest at Mansoura */
+   cyan-to-royal sweep, brightest at the head office */
 .map { overflow: hidden; }
 .map-world { position: relative; }
 .map svg { width: 100%; height: auto; }

@@ -177,6 +177,10 @@ export const translations = {
     'foot.process': 'How we work',
     'foot.faq': 'FAQ',
     'foot.addr': "Egypt",
+    'foot.hq': "Head office",
+    'foot.hqAddr': "El Tharwa El Maadaneya St., Hadayek El Ahram, Giza, Egypt",
+    'foot.samannoud': "Samannoud branch",
+    'foot.samannoudAddr': "Gharbia Governorate, Egypt",
     'foot.copy': '© 2026 Sky Soft. All rights reserved.',
 
     // The new homepage (src/home)
@@ -383,6 +387,10 @@ export const translations = {
     'foot.process': 'كيف نعمل',
     'foot.faq': 'الأسئلة الشائعة',
     'foot.addr': "مصر",
+    'foot.hq': "المقر الرئيسي",
+    'foot.hqAddr': "شارع الثروة المعدنية، حدائق الأهرام، الجيزة، مصر",
+    'foot.samannoud': "فرع سمنود",
+    'foot.samannoudAddr': "محافظة الغربية، مصر",
     'foot.copy': '© 2026 سكاي سوفت Sky Soft. جميع الحقوق محفوظة.',
 
     // الصفحة الرئيسية الجديدة (src/home)

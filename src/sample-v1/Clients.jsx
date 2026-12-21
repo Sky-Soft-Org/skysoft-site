@@ -5,7 +5,7 @@ import { HQ, PLACES, TIERS } from '../data/clients.js';
 import { gsap, motionOk, t } from './motion.js';
 
 // The live page's simple map. When it comes on screen, the light from the hero's orbit leaves
-// Mansoura and reaches every place where Sky Soft has clients.
+// Giza and reaches every place where Sky Soft has clients.
 
 // longitude and latitude → the map's own units
 const point = (lon, lat) => {

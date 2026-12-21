@@ -45,7 +45,8 @@
   <meta property="og:locale" content="ar_EG">
   <meta property="og:locale:alternate" content="en_US">
   <!-- Tells Google the site's name in both scripts and which company it belongs to.
-       The phone number matches src/data/company.js. -->
+       The phone number matches src/data/company.js, and the two places match the footer
+       (foot.hqAddr and foot.samannoudAddr in src/i18n/translations.js). -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -67,7 +68,23 @@
         "alternateName": ["Sky Soft ERP", "سكاي سوفت", "SkySoft"],
         "logo": "https://skysoft-erb.com/apple-touch-icon.png",
         "telephone": "+201062185244",
-        "address": { "@type": "PostalAddress", "addressCountry": "EG" }
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "شارع الثروة المعدنية، حدائق الأهرام",
+          "addressLocality": "الجيزة",
+          "addressRegion": "الجيزة",
+          "addressCountry": "EG"
+        },
+        "location": {
+          "@type": "Place",
+          "name": "سكاي سوفت - فرع سمنود",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "سمنود",
+            "addressRegion": "الغربية",
+            "addressCountry": "EG"
+          }
+        }
       }
     ]
   }

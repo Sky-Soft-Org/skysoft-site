@@ -3,7 +3,7 @@ import { SHAPES } from '../data/worldShapes.js';
 import { HQ, PLACES, TIERS } from '../data/clients.js';
 import { useLang } from '../i18n/LanguageContext.jsx';
 
-// The live page's simple map, with the head office marked in Mansoura
+// The live page's simple map, with the head office marked in Giza
 
 // longitude and latitude → the map's own units
 const point = (lon, lat) => {
