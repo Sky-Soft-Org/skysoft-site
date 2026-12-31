@@ -78,6 +78,7 @@ const ICONS = {
     </>
   ),
   // product icons in the contact section
+  catalog: <path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13c-3.5 0-6.5.5-8.5 2zM12 6.5v13" />,
   shirt: <path d="M8.5 3.5 4 6l1.8 4.2 2.2-1V20h8V9.2l2.2 1L20 6l-4.5-2.5c-.6 1.4-1.9 2.3-3.5 2.3s-2.9-.9-3.5-2.3z" />,
   device: (
     <>

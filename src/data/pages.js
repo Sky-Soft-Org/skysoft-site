@@ -22,6 +22,11 @@ export const PRODUCT_PAGES = {
     title: 'Sky Market by Sky Soft | Online grocery store linked to your accounts',
     desc: 'Sky Market is an online grocery store with categories, offers, a cart and order tracking, and its orders go straight into Sky Soft ERP. Made by Sky Soft in Egypt.',
   },
+  catalog: {
+    slug: 'sky-catalog',
+    title: 'Sky Catalog by Sky Soft | Online product catalog with WhatsApp orders',
+    desc: 'Sky Catalog shows your products online with photos, prices and categories. Customers fill a cart and send the order to you on WhatsApp. Made by Sky Soft in Egypt.',
+  },
   wear: {
     slug: 'sky-wear',
     title: 'Sky Wear by Sky Soft | Online store for clothing and shoe shops',

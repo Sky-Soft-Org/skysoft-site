@@ -6,7 +6,7 @@ import Icon from './Icon.jsx';
 // These are examples of what can be built, not past projects.
 const EXAMPLES = ['clinic', 'school', 'repair', 'build', 'ship', 'gym'];
 
-// Systems built to order, for businesses none of the six products fit
+// Systems built to order, for businesses none of the seven products fit
 export default function Custom() {
   const { t } = useLang();
 

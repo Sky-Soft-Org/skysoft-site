@@ -7,7 +7,7 @@ import { productsIn } from './products.js';
 import Devices from './Devices.jsx';
 import ProductWindow from './ProductWindow.jsx';
 
-// The six systems. The visitor picks one; nothing switches on its own. The chosen system's screens
+// The seven systems. The visitor picks one; nothing switches on its own. The chosen system's screens
 // scroll inside their frames while the section is on screen, and a newly picked one comes in gently.
 export default function Products() {
   const { t, lang } = useLang();

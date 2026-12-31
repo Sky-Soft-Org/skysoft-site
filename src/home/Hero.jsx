@@ -20,7 +20,7 @@ function today(lang) {
 }
 
 // The Sky Soft program's own main screen: the company's logo over the blue sweep, the menu bar and
-// the date. Where the program lists the user's favorites, this one lists Sky Soft's six systems;
+// the date. Where the program lists the user's favorites, this one lists Sky Soft's seven systems;
 // pressing one opens it in the section below. The frame's styles are the first homepage's (.erp in styles.css).
 function Screen() {
   const { t, lang } = useLang();
@@ -59,12 +59,13 @@ function Screen() {
   );
 }
 
-// Who Sky Soft is and what it makes: the words, and the program's screen with the six systems on it.
+// Who Sky Soft is and what it makes: the words, and the program's screen with the seven systems on it.
 export default function Hero() {
   const { t } = useLang();
   const root = useRef(null);
   const count = useRef(null);
   const [before, after] = t('home.proof').split('{n}');
+  const [name, what] = t('home.hero.title').split('\n'); // in the logo's two colours: blue, then grey
 
   // When the page opens the words and the window rise, the sweep comes up from its corner, the bars of
   // the S slide in as on the program's own start screen, the systems are listed one after another and
@@ -107,7 +108,7 @@ export default function Hero() {
     <section className="h" id="top" ref={root} aria-labelledby="hero-title">
       <div className="container h-grid">
         <div className="h-copy">
-          <h1 id="hero-title">{t('home.hero.title')}</h1>
+          <h1 id="hero-title"><span>{name}</span>{`\n${what}`}</h1>
           <p className="h-lead">{t('home.hero.who')} <span className="h-more">{t('home.hero.start')}</span></p>
           <div className="h-cta">
             <a href="#live" className="btn btn-primary">{t('hero.cta1')}</a>

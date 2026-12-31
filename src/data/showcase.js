@@ -12,6 +12,10 @@ import marketDesktopTop from '../assets/showcase/market-desktop-top.webp';
 import marketMobile from '../assets/showcase/market-mobile.webp';
 import marketMobileTop from '../assets/showcase/market-mobile-top.webp';
 import marketMobileBottom from '../assets/showcase/market-mobile-bottom.webp';
+import catalogDesktop from '../assets/showcase/catalog-desktop.webp';
+import catalogDesktopTop from '../assets/showcase/catalog-desktop-top.webp';
+import catalogMobile from '../assets/showcase/catalog-mobile.webp';
+import catalogMobileTop from '../assets/showcase/catalog-mobile-top.webp';
 import restDesktop from '../assets/showcase/rest-desktop.webp';
 import restDesktopTop from '../assets/showcase/rest-desktop-top.webp';
 import restMobile from '../assets/showcase/rest-mobile.webp';
@@ -56,6 +60,13 @@ export const SHOWCASE = [
     seconds: 10,
     desktop: { src: marketDesktop, w: 1440, h: 2455, top: marketDesktopTop, topH: 107 },
     phone: { src: marketMobile, w: 560, h: 2625, top: marketMobileTop, topH: 72, bottom: marketMobileBottom, bottomH: 88 },
+  },
+  {
+    id: 'catalog', name: 'catalog.title', kind: 'live.catalog.kind', desc: 'live.catalog.desc', open: 'live.openCatalog',
+    url: 'https://catalog.skysoft-erb.com',
+    seconds: 10,
+    desktop: { src: catalogDesktop, w: 1440, h: 2350, top: catalogDesktopTop, topH: 125 },
+    phone: { src: catalogMobile, w: 560, h: 2517, top: catalogMobileTop, topH: 246 },
   },
   {
     id: 'restaurant', name: 'rest.title', kind: 'live.rest.kind', desc: 'live.rest.desc', open: 'live.openSignIn',

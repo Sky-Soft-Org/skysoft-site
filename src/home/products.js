@@ -129,6 +129,35 @@ const MORE = {
       link: 'Sky Market orders go straight into your accounts.',
     },
   },
+  catalog: {
+    icon: 'catalog',
+    ar: {
+      line: 'منتجاتك بصورها وأسعارها على الإنترنت، والطلب يصلك على واتساب.',
+      runs: 'المتصفح، موبايل وكمبيوتر', fits: 'المحلات والشركات التي تستقبل طلباتها على واتساب',
+      features: [
+        ['الأقسام والبحث', 'كل الأقسام في شريط واحد، وبحث باسم المنتج.'],
+        ['السعر والترتيب', 'فلتر بالسعر، وترتيب بالاسم أو من الأقل سعراً إلى الأعلى.'],
+        ['شبكة أو قائمة', 'العميل يختار طريقة العرض وعدد المنتجات في الصفحة.'],
+        ['وحدات البيع', 'المنتج الواحد يُباع بالقطعة أو بالعلبة، ولكل وحدة سعرها.'],
+        ['الطلب على واتساب', 'العميل يملأ السلة ويكتب اسمه وعنوانه، فيصلك الطلب برسالة واتساب.'],
+        ['لوحة التحكم', 'غيّر شعارك وصور منتجاتك، وأظهر المجموعات أو أخفها بنفسك.'],
+      ],
+      link: BOTH_TIERS.ar,
+    },
+    en: {
+      line: 'Your products online with photos and prices, and orders that reach you on WhatsApp.',
+      runs: 'Browser, on phones and computers', fits: 'Shops and companies that take orders on WhatsApp',
+      features: [
+        ['Categories and search', 'Every department in one bar, and search by product name.'],
+        ['Price and sorting', 'Filter by price, and sort by name or by price.'],
+        ['Grid or list', 'Customers choose the layout and how many products each page shows.'],
+        ['Selling units', 'Sell the same product by the piece or by the box, each with its own price.'],
+        ['Orders on WhatsApp', 'Customers fill the cart, add their name and address, and the order reaches you as a WhatsApp message.'],
+        ['Control panel', 'Change your logo and product photos, and show or hide product groups yourself.'],
+      ],
+      link: BOTH_TIERS.en,
+    },
+  },
   wear: {
     icon: 'shirt',
     ar: {
